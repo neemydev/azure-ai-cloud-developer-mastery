@@ -3,14 +3,14 @@
 One note per curriculum section, written by `/lesson` **before** any code for that section.
 They are the textbook of this repo: read them again before an interview or a new project.
 
-File name: `NN-<topic>.md`, for example `04-pgvector.md`.
+File name: `NN-<topic>.md`, for example `05-pgvector.md`.
 
 ## Shape of a lesson note
 
 ```markdown
 # NN — <topic>
 
-**Section:** NN of 22 · **Project:** <project> · **Date:** YYYY-MM-DD
+**Section:** NN of 23 · **Project:** <project> · **Date:** YYYY-MM-DD
 
 ## In one sentence
 The main idea.

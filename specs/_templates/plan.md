@@ -32,7 +32,7 @@ What could go wrong, and what we do about it.
 # 1. create
 # 2. try it
 # 3. delete — always the last step
-az group delete --name rg-leaf-kettle --yes --no-wait
+az group delete --name rg-pine-peak --yes --no-wait
 ```
 
 ## After building (filled in at the end)

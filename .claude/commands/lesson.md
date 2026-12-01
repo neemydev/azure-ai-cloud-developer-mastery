@@ -12,7 +12,7 @@ The user wants to learn: $ARGUMENTS
 3. Teach it as an instructor, for a beginner, in simple words:
    - the main idea in 2-3 lines,
    - why it matters (what breaks without it),
-   - a small real example with the Leaf & Kettle tea shop, step by step, with a diagram if it helps,
+   - a small real example with the Pine & Peak shop agent, step by step, with a diagram if it helps,
    - how it connects to the sections before it,
    - what it costs in Azure, and how to run it locally for free,
    - 2-3 things the exam likes to ask about it (limits, defaults, "which service would you pick").

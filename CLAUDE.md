@@ -6,21 +6,29 @@ The user is the learner and learns by doing. Claude is the instructor: explain e
 before using it, explain the code you write, and suggest small "try it yourself" tasks.
 The user starts as a beginner in Azure. Never skip a step because it "looks obvious".
 
-## The four projects
+## The project: Pine & Peak shop agent
 
-Each project matches one exam area. All four grow the same made-up app:
-the **Leaf & Kettle tea finder** (a tea shop back-end that finds teas by meaning, with vector search).
-Each project has its own folder in `projects/` and its own specs in `specs/`.
+One app, built step by step through the whole course: a **RAG agent for Pine & Peak Outfitters**,
+a made-up online store for outdoor gear (tents, jackets, boots).
+Code: `projects/shop_agent/` · Specs: `specs/shop_agent/`.
 The repo is public on GitHub, so keep it clean and secret-free.
 
-| Project | Code | Specs | Curriculum part |
-|---|---|---|---|
-| AI data | `projects/ai_data/` | `specs/ai_data/` | B: embeddings, PostgreSQL + pgvector, Cosmos DB, Redis (sections 2-8) |
-| Events and Functions | `projects/events_functions/` | `specs/events_functions/` | C: Service Bus, Event Grid, Functions (sections 9-12) |
-| Containers | `projects/containers/` | `specs/containers/` | D: ACR, App Service, Container Apps, AKS (sections 13-16) |
-| Secure and observe | `projects/secure_observe/` | `specs/secure_observe/` | E + F: Key Vault, App Config, OpenTelemetry, KQL, capstone (sections 17-22) |
+The agent has five tools. Each one is backed by an exam service:
 
-Section 1 (Azure basics) is setup only, with no project folder.
+| Tool | What it does | Backed by | Section |
+|---|---|---|---|
+| `search_knowledge_base` | RAG over FAQ and policies (returns, shipping, warranty) | PostgreSQL + pgvector | 5 |
+| `search_catalogue` | find products by meaning | Cosmos DB vector search | 8 |
+| `lookup_item` | get one product by SKU, e.g. `JKT-204` | Cosmos DB point read | 7 |
+| `add_lead` | save a sales lead | Service Bus queue → Function | 10, 12 |
+| `create_complaint_ticket` | open a support ticket | Service Bus topic → Function, Event Grid | 10-12 |
+
+**How it grows:** in section 2 all five tools are fakes (data in memory). Each later section swaps one
+fake for the real Azure service. The agent loop stays a small plain Python loop: the exam does not test
+agent code, so the time goes to the Azure services.
+
+Course parts map to exam areas: B = AI data, C = events and Functions, D = containers,
+E = secure and observe, F = capstone and exam prep.
 The full curriculum, exam facts and progress: `progress/course-tracker.md`.
 
 ## How we work (from Anthropic's AI-native SDLC playbook)
@@ -46,20 +54,23 @@ A small section may use a spec folder with only `plan.md`.
 - **Docs, not memory.** Azure changes fast. Before writing Azure code or commands, check the
   `microsoft-learn` MCP server (Microsoft Learn docs and code samples) and the exam module for that section.
 - **By hand first.** Build each idea in plain Python before using the Azure service that does it
-  (for example: cosine similarity on a list before pgvector). Then name what the service saved us.
+  (for example: cosine similarity on a list before pgvector, a Python list before a Service Bus queue).
+  Then name what the service saved us.
+- **Tools behind a small interface.** Each tool is a plain function. Swapping a fake for the real service
+  must not change the agent loop. Tests keep using the fakes.
 - **Local first, then Azure.** Run each service in Docker on the user's PC first (free). Then one short
   deploy to real Azure. Always end an Azure session with the delete command for the resource group.
 - **The user changes Azure, not Claude.** Claude may run read-only `az` commands (`show`, `list`, `query`).
   Commands that create, change, deploy or delete Azure resources are written by Claude, explained
   (what it does, what it costs), and run by the user. The `azure_cost_guard` hook enforces this.
 - **Proof before "done".** Run the tests and show the output. A bug fix starts with a failing test.
-- **Tests without Azure where possible.** Use fakes (for example, a fake embedding function) and local
-  Docker services, so tests are free and give the same result every time.
+- **Tests without Azure or a model where possible.** Use fakes (a fake model, a fake embedding function)
+  and local Docker services, so tests are free and give the same result every time.
   Tests that need a real Azure resource or key are skipped (not failed) when it is missing.
 - **Git: the user commits, not Claude.** Never run `git commit` or `git push`. At the end of a piece of work,
   give the user a ready-to-copy commit message. Never add `Co-Authored-By` or any Claude/AI attribution.
 - **Branches: work on `main` for now.** No feature branches (the user's choice). If the user asks to
-  switch to branches, use one branch per spec named like its folder, e.g. `ai_data/001-vector-by-hand`.
+  switch to branches, use one branch per spec named like its folder, e.g. `shop_agent/001-fake-tools`.
 - **Secrets.** Never read, print or change `.env`. Code loads it with python-dotenv. New key names go in
   `.env.example` (empty values). Prefer `DefaultAzureCredential` (sign in with `az login`) over keys.
 - **No work code here.** This repo is public. Never copy code, names, prompts or data from the user's
@@ -72,9 +83,9 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 
 ## Commands
 
-- Tests (all): `uv run pytest` · one project: `uv run pytest projects/<project>`
-- uv workspace: each project is a package listed in the root `pyproject.toml` (`[tool.uv.workspace] members`).
-  Add a package to one project: `uv add --package <name> <package>` · root dev tools: `uv add --dev <package>`
+- Tests (all): `uv run pytest` · the app only: `uv run pytest projects/shop_agent`
+- uv workspace: `projects/shop_agent` is a package listed in the root `pyproject.toml` (`[tool.uv.workspace] members`).
+  Add a package to it: `uv add --package shop-agent <package>` · root dev tools: `uv add --dev <package>`
 - Run a lesson script: `uv run python -m <package>.<module>`
 - Local services: `docker compose up -d` (a `docker-compose.yml` is added when the first section needs one)
 
@@ -102,7 +113,8 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 - Git repo on branch `main`.
 - **GitHub: PERSONAL account only (`neemydev`), never the work one.**
   - Commit identity (set locally in this repo): `neemydev <neemydev@gmail.com>`. Never remove the local setting.
-- `.env` is created by the user from `.env.example`. The embeddings provider is chosen in the first intent.
+- `.env` is created by the user from `.env.example`. The model and embeddings provider is chosen in the
+  first intent (`specs/shop_agent/001-...`).
 
 ## Lessons learned (add a line each time Claude repeats a mistake)
 

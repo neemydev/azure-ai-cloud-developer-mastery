@@ -5,8 +5,7 @@ argument-hint: <project> <short idea>
 
 The user wants to build: $ARGUMENTS
 
-Projects: `ai_data`, `events_functions`, `containers`, `secure_observe` (see CLAUDE.md).
-If the project is not clear, ask which one.
+Project: `shop_agent` (the only one, see CLAUDE.md). Numbers run across the whole course: 001, 002, ...
 
 **Stage 1 - intent.md**
 1. Pick the next number inside `specs/<project>/` (001, 002, ...) and a short feature name (lowercase, dashes).

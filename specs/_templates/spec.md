@@ -12,9 +12,10 @@ How the parts connect: our Python code, the Azure service (or its local Docker v
 ```
 
 ## Sample run
-> Input: "something smoky for a cold evening"
-> Step 1: ...
-> Output: ...
+> Customer: "Do you have a warm jacket for snow under $150?"
+> Agent calls: `search_catalogue` with `{"query": "warm jacket for snow"}`
+> Tool result: ...
+> Agent: ...
 
 ## Must do
 - [ ]

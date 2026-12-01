@@ -2,7 +2,7 @@
 
 # Azure AI Cloud Developer Mastery
 
-**Learning to build the back-end of AI apps on Azure — vector search, events, containers,
+**Building a RAG shop agent on Azure — vector search, queues, Functions, containers,
 secrets and tracing — on the way to exam AI-200.**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -11,8 +11,8 @@ secrets and tracing — on the way to exam AI-200.**
 [![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9)](https://docs.astral.sh/uv/)
 [![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
 
-[Projects](#-the-four-projects) ·
-[The app](#-the-app-leaf--kettle-tea-finder) ·
+[The agent](#-the-agent-pine--peak-shop-assistant) ·
+[Exam map](#-exam-map) ·
 [Quick start](#-quick-start) ·
 [How this repo is built](#-how-this-repo-is-built) ·
 [Learning notes](#-learning-notes)
@@ -23,30 +23,42 @@ secrets and tracing — on the way to exam AI-200.**
 
 ---
 
-## 🎯 The four projects
+## 🏔️ The agent: Pine & Peak shop assistant
 
-One project per exam area. Each one adds a layer to the same app.
+**Pine & Peak Outfitters** is a made-up online store for outdoor gear.
+Its support agent answers customers and has five tools, each backed by an Azure service:
 
-| | Project | What it builds | Exam weight |
-|:---:|---|---|:---:|
-| 🧠 | `projects/ai_data/` | Vector search with PostgreSQL + pgvector, Cosmos DB and Redis | 25–30% |
-| 📨 | `projects/events_functions/` | Service Bus queues, Event Grid events, Azure Functions | 20–25% |
-| 📦 | `projects/containers/` | Container Registry, App Service, Container Apps, AKS | 20–25% |
-| 🔐 | `projects/secure_observe/` | Key Vault, App Configuration, OpenTelemetry, KQL, capstone | 20–25% |
-
-## 🍵 The app: Leaf & Kettle tea finder
-
-A made-up tea shop. A customer describes a taste, and the back-end finds the closest tea by meaning.
+| | Tool | What it does | Azure service |
+|:---:|---|---|---|
+| 📚 | `search_knowledge_base` | Answers policy questions (returns, shipping, warranty) with RAG | PostgreSQL + pgvector |
+| 🧭 | `search_catalogue` | Finds products by meaning ("warm jacket for snow") | Cosmos DB vector search |
+| 🔎 | `lookup_item` | Gets one product by SKU, e.g. `JKT-204` | Cosmos DB point read |
+| 🤝 | `add_lead` | Saves a sales lead (a bulk order for a hiking club) | Service Bus queue → Function |
+| 🎫 | `create_complaint_ticket` | Opens a support ticket (a broken zip) | Service Bus topic → Function, Event Grid |
 
 ```text
-"something smoky for a cold evening"
-   → tea-api turns the text into an embedding (a list of numbers)
-   → vector search in PostgreSQL / Cosmos DB finds the nearest tea: Lapsang Souchong
-   → Redis caches the answer · orders go through Service Bus · a Function processes them
-   → runs in containers · secrets in Key Vault · every request traced in Application Insights
+Customer: "My Summit jacket's zip broke after a week. Can I return it?"
+   → search_knowledge_base   PostgreSQL pgvector   "Returns within 60 days..."
+   → lookup_item("JKT-204")  Cosmos DB             Summit Jacket, 2-year warranty
+   → create_complaint_ticket Service Bus topic     ticket T-1042, a Function saves it
+Agent: "Sorry about that. I opened ticket T-1042. The jacket has a 2-year warranty, so..."
 ```
 
-The full 22-section curriculum, mapped to the exam skills: [`progress/course-tracker.md`](progress/course-tracker.md).
+The agent starts with five **fake** tools in plain Python.
+Each section of the course swaps one fake for the real Azure service.
+
+## 🗺️ Exam map
+
+All code is in [`projects/shop_agent/`](projects/). Each part of the course covers one exam area.
+
+| | Part | What it adds to the agent | Exam weight |
+|:---:|---|---|:---:|
+| 🧠 | B — AI data | the two search tools, `lookup_item`, a Redis cache | 25–30% |
+| 📨 | C — Events and Functions | `add_lead`, `create_complaint_ticket`, the HTTP API | 20–25% |
+| 📦 | D — Containers | the agent in Container Registry, App Service, Container Apps, AKS | 20–25% |
+| 🔐 | E — Secure and observe | Key Vault, App Configuration, OpenTelemetry, KQL | 20–25% |
+
+The full 23-section curriculum, mapped to the exam skills: [`progress/course-tracker.md`](progress/course-tracker.md).
 New to these words? See the [glossary](GLOSSARY.md).
 
 ## 🚀 Quick start
@@ -67,7 +79,7 @@ uv run pytest             # run the tests
 ```
 
 > **Cost:** everything runs in Docker first, for free. Each Azure step ends with
-> `az group delete --name rg-leaf-kettle`, so nothing keeps running and costing money.
+> `az group delete --name rg-pine-peak`, so nothing keeps running and costing money.
 
 ## 🛠️ How this repo is built
 
@@ -82,7 +94,7 @@ lesson  →  intent.md  →  spec.md  →  plan.md  →  build  →  tested
 
 ```text
 .
-├── projects/            # the four projects, one per exam area
+├── projects/shop_agent/ # the RAG shop agent, built up section by section
 ├── lessons/             # one lesson note per curriculum section
 ├── specs/               # intent → spec → plan for every feature
 ├── tests/               # repo-level tests (the hooks)

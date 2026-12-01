@@ -16,7 +16,7 @@ dev = [
 ]
 
 [tool.uv.workspace]
-# List each project package here when we add it, e.g. "projects/ai_data".
+# List each project package here when we add it, i.e. "projects/shop_agent".
 members = []
 
 [tool.pytest.ini_options]

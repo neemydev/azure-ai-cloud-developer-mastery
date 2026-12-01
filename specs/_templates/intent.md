@@ -12,7 +12,7 @@
 What is missing or not clear to me today? One short paragraph.
 
 ## What I want (the outcome)
-When this is done, what can I run and see? Describe it like a story, using the tea shop.
+When this is done, what can I run and see? Describe it like a story, using the Pine & Peak shop agent.
 
 ## What I want to learn
 Which Azure ideas should this teach me? Which exam questions should I be able to answer after?

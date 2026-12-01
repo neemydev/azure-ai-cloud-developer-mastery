@@ -4,24 +4,23 @@ Every piece of work gets a spec folder here, written **before** any code.
 This follows Anthropic's "AI-native SDLC playbook": each stage writes a small
 file, the next stage reads it, and a human approves at each step.
 
-## Grouped by project
+## One project, numbered features
 
-Each of the four projects has its own folder. Inside, one numbered folder per feature:
+There is one app, `shop_agent`. Each feature gets one numbered folder, in the order we build them:
 
 ```text
 specs/
-  ai_data/
-    001-vector-by-hand/
-      plan.md     a small section: only a plan
-    002-pgvector-search/
+  shop_agent/
+    001-fake-tools/
       intent.md   Stage 1 - what and why, in your own words
       spec.md     Stage 2 - how it must behave
       plan.md     Stage 3 - which files, what order, how we prove it works
-  events_functions/
-    001-order-queue/
+    002-vector-by-hand/
+      plan.md     a small section: only a plan
+    003-pgvector-search/
 ```
 
-The project name matches the code folder: `specs/ai_data/` goes with `projects/ai_data/`.
+The folder name matches the code folder: `specs/shop_agent/` goes with `projects/shop_agent/`.
 Small sections and small fixes may use a folder with only `plan.md`.
 
 ## The steps and the gates
@@ -32,7 +31,7 @@ Small sections and small fixes may use a folder with only `plan.md`.
 | 1. Plan | intent.md | Claude asks questions, drafts | You approve |
 | 2. Design | spec.md | Claude, using the docs | You approve |
 | 3. Build plan | plan.md | Claude, in plan mode (read-only) | You approve |
-| 4. Build | projects/PROJECT/ | Claude | The hook checks for an open plan |
+| 4. Build | projects/shop_agent/ | Claude | The hook checks for an open plan |
 | 5. Test | test output in plan.md | Claude runs the tests | You check the proof |
 | 6. Azure (optional) | commands in plan.md | Claude writes them | You run them, then delete |
 
@@ -45,12 +44,12 @@ At the end of each spec, Claude gives you a commit message. You commit and push:
 
 ```bash
 git add -A
-git commit -m "feat(ai_data/002): ..."
+git commit -m "feat(shop_agent/001): ..."
 git push
 ```
 
 If you later want the team flow: one branch per spec, named like its folder
-(e.g. `ai_data/002-pgvector-search`), merged to `main` through a Pull Request.
+(e.g. `shop_agent/001-fake-tools`), merged to `main` through a Pull Request.
 
 ## Status words
 
@@ -58,7 +57,7 @@ If you later want the team flow: one branch per spec, named like its folder
 - plan.md: `Draft` → `Approved` → `Built` → `Tested`
 
 A plan is **open** while it is `Approved` or `Built`. The hook only lets code into
-`projects/PROJECT/` while that project has an open plan. `Tested` closes it.
+`projects/shop_agent/` while it has an open plan. `Tested` closes it.
 
 Claude may change intent.md and spec.md to `Approved` only after you say yes in the chat.
 For **plan.md, you change the Status to `Approved` yourself**: that status opens the code gate,

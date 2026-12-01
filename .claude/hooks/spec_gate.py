@@ -12,8 +12,8 @@ Status meanings for plan.md:
   Tested   - finished                  -> blocked (new work needs a new plan)
 
 Example:
-  projects/ai_data/search.py  is allowed if
-  specs/ai_data/002-pgvector-search/plan.md  says  **Status:** Approved
+  projects/shop_agent/agent.py  is allowed if
+  specs/shop_agent/005-pgvector-search/plan.md  says  **Status:** Approved
 
 Files directly inside projects/ (like projects/README.md) are not gated.
 Note: this checks Claude's file tools (Edit/Write). It does not watch Bash.

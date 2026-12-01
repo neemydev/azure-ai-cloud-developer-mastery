@@ -32,7 +32,7 @@ def run_hook(name, tool_name, tool_input, project_dir=None):
     ("Read", {"file_path": "/proj/.env"}),
     ("Read", {"file_path": "/proj/.env.local"}),
     ("Edit", {"file_path": "/proj/.env", "old_string": "a", "new_string": "b"}),
-    ("Write", {"file_path": "/proj/projects/ai_data/.env", "content": "KEY=1"}),
+    ("Write", {"file_path": "/proj/projects/shop_agent/.env", "content": "KEY=1"}),
     ("Grep", {"pattern": "KEY", "path": "/proj/.env"}),
     ("Bash", {"command": "cat .env"}),
     ("Bash", {"command": "source .env && echo $OPENAI_API_KEY"}),
@@ -73,7 +73,7 @@ def write_call(project, rel_path):
     return {"file_path": str(project / rel_path), "content": "print('hi')"}
 
 
-CODE = "projects/ai_data/search.py"
+CODE = "projects/shop_agent/agent.py"
 
 
 def test_gate_blocks_when_no_specs_for_project(tmp_path):
@@ -83,7 +83,7 @@ def test_gate_blocks_when_no_specs_for_project(tmp_path):
 
 
 def test_gate_blocks_when_no_plan_yet(tmp_path):
-    (tmp_path / "specs" / "ai_data" / "001-vector-by-hand").mkdir(parents=True)
+    (tmp_path / "specs" / "shop_agent" / "001-fake-tools").mkdir(parents=True)
     code, err = run_hook("spec_gate.py", "Write", write_call(tmp_path, CODE), tmp_path)
     assert code == 2
     assert "no open plan" in err
@@ -91,7 +91,7 @@ def test_gate_blocks_when_no_plan_yet(tmp_path):
 
 @pytest.mark.parametrize("status", ["Draft", "Tested"])
 def test_gate_blocks_when_no_open_plan(tmp_path, status):
-    make_plan(tmp_path, "ai_data/001-vector-by-hand", status)
+    make_plan(tmp_path, "shop_agent/001-fake-tools", status)
     code, err = run_hook("spec_gate.py", "Edit", write_call(tmp_path, CODE), tmp_path)
     assert code == 2
     assert "no open plan" in err
@@ -99,28 +99,28 @@ def test_gate_blocks_when_no_open_plan(tmp_path, status):
 
 @pytest.mark.parametrize("status", ["Approved", "Built"])
 def test_gate_allows_open_plan(tmp_path, status):
-    make_plan(tmp_path, "ai_data/001-vector-by-hand", status)
+    make_plan(tmp_path, "shop_agent/001-fake-tools", status)
     code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, CODE), tmp_path)
     assert code == 0
 
 
 def test_gate_allows_when_any_plan_is_open(tmp_path):
-    make_plan(tmp_path, "ai_data/001-vector-by-hand", "Tested")
-    make_plan(tmp_path, "ai_data/002-pgvector-search", "Approved")
-    code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, "projects/ai_data/tea_store.py"), tmp_path)
+    make_plan(tmp_path, "shop_agent/001-fake-tools", "Tested")
+    make_plan(tmp_path, "shop_agent/005-pgvector-search", "Approved")
+    code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, "projects/shop_agent/tools.py"), tmp_path)
     assert code == 0
 
 
 def test_gate_ignores_files_outside_projects(tmp_path):
-    for rel in ["specs/ai_data/001-vector-by-hand/plan.md", "progress/log.md", "projects/README.md",
+    for rel in ["specs/shop_agent/001-fake-tools/plan.md", "progress/log.md", "projects/README.md",
                 "Dockerfile", "docker-compose.yml", "CLAUDE.md"]:
         code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, rel), tmp_path)
         assert code == 0, rel
 
 
 def test_gate_matches_the_right_project(tmp_path):
-    make_plan(tmp_path, "ai_data/001-vector-by-hand", "Approved")
-    code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, "projects/containers/app.py"), tmp_path)
+    make_plan(tmp_path, "shop_agent/001-fake-tools", "Approved")
+    code, _ = run_hook("spec_gate.py", "Write", write_call(tmp_path, "projects/store_web/app.py"), tmp_path)
     assert code == 2
 
 
@@ -129,14 +129,14 @@ def test_gate_matches_the_right_project(tmp_path):
 # deploy or delete Azure resources are blocked: the user runs those.
 
 @pytest.mark.parametrize("command", [
-    "az group create --name rg-leaf-kettle --location swedencentral",
-    "az group delete --name rg-leaf-kettle --yes",
-    "az acr build --registry leafkettle --image tea-api:v1 .",
-    "az containerapp up --name tea-api --source .",
-    "az keyvault secret set --vault-name kv-leaf --name db-password --value x",
-    "az cosmosdb sql container create -a acc -d teas -n items -p /type",
+    "az group create --name rg-pine-peak --location swedencentral",
+    "az group delete --name rg-pine-peak --yes",
+    "az acr build --registry pinepeak --image shop-agent:v1 .",
+    "az containerapp up --name shop-agent --source .",
+    "az keyvault secret set --vault-name kv-pinepeak --name db-password --value x",
+    "az cosmosdb sql container create -a acc -d shop -n products -p /category",
     "azd up",
-    "func azure functionapp publish leaf-kettle-func",
+    "func azure functionapp publish pine-peak-func",
     "az account show && az group create -n rg -l westeurope",
     "cd infra; az deployment group create -g rg -f main.bicep",
 ])
@@ -149,7 +149,7 @@ def test_cost_guard_blocks_changes(command):
 @pytest.mark.parametrize("command", [
     "az account show",
     "az group list --output table",
-    "az resource list -g rg-leaf-kettle",
+    "az resource list -g rg-pine-peak",
     "az version",
     "az monitor log-analytics query -w abc --analytics-query 'AppRequests | take 5'",
     "func start",

@@ -3,11 +3,13 @@
 Short, simple explanations of the terms, services and ideas used in this project.
 Each entry is 2-3 lines. Grouped by topic, A-Z inside each group.
 
-**Contents:** [Azure basics](#azure-basics) · [AI data](#ai-data) · [Events and Functions](#events-and-functions) · [Containers](#containers) · [Secure and observe](#secure-and-observe) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
+**Contents:** [Azure basics](#azure-basics) · [Agent and RAG](#agent-and-rag) · [AI data](#ai-data) · [Events and Functions](#events-and-functions) · [Containers](#containers) · [Secure and observe](#secure-and-observe) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
 
 ---
 
 ## Azure basics
+
+## Agent and RAG
 
 ## AI data
 
