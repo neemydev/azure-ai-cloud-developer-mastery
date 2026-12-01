@@ -1,0 +1,27 @@
+# Secrets (real keys) - never publish. .env.example IS published.
+.env
+.env.*
+!.env.example
+
+# Azure Functions local settings (they often hold connection strings)
+local.settings.json
+
+# Azure Developer CLI, Terraform and Kubernetes local state
+.azure/
+*.tfstate
+*.tfstate.*
+.terraform/
+kubeconfig*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
