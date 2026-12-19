@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="640" fill="#ffffff"/>
+
+  <text x="520" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">A "container app" is not one container</text>
+  <text x="520" y="52" text-anchor="middle" font-size="13" fill="#4b5563">It is a definition. Azure runs it as versions (revisions), and each version as many identical copies (replicas).</text>
+
+  <!-- the service -->
+  <rect x="20" y="66" width="1000" height="562" rx="12" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="38" y="88" font-size="13" font-weight="700" fill="#44403c">Azure Container Apps = the service (the engine). It runs Kubernetes, KEDA scaling and the Envoy proxy for you. You never touch them.</text>
+
+  <!-- environment -->
+  <rect x="38" y="100" width="964" height="512" rx="10" fill="#fef3e6" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="54" y="122" font-size="13" font-weight="700" fill="#7c2d12">Container Apps environment = the shared building: one network (subnet), one log workspace, one edge proxy</text>
+
+  <!-- container app: agent-api -->
+  <rect x="56" y="136" width="706" height="416" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="72" y="158" font-size="14" font-weight="700" fill="#7c2d12">Container app: agent-api</text>
+  <text x="262" y="158" font-size="12" fill="#7c2d12">= an Azure resource: a definition, plus everything Azure runs from it</text>
+
+  <!-- definition card -->
+  <rect x="72" y="176" width="206" height="226" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-dasharray="5 4"/>
+  <text x="175" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">What you write</text>
+  <text x="175" y="214" text-anchor="middle" font-size="11" fill="#7c2d12">(the template)</text>
+  <g font-size="11.5" fill="#1f2937">
+    <text x="86" y="242">image: agent-api:1.1</text>
+    <text x="86" y="262">CPU 0.5 · memory 1 GiB</text>
+    <text x="86" y="282">env vars and secrets</text>
+    <text x="86" y="302">ingress: external, port 8000</text>
+    <text x="86" y="322">scale: min 0, max 10</text>
+    <text x="86" y="342">identity: id-pinepeak</text>
+  </g>
+  <text x="175" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">Change the image or scale</text>
+  <text x="175" y="388" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">→ Azure makes a new revision</text>
+  <line x1="278" y1="290" x2="298" y2="290" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- revision v1 -->
+  <rect x="300" y="174" width="446" height="48" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="314" y="194" font-size="12" font-weight="700" fill="#4b5563">Revision agent-api--v1 · image 1.0 · 0% of traffic</text>
+  <text x="314" y="212" font-size="11" fill="#6b7280">an older version. It never changes. Kept so you can roll back.</text>
+
+  <!-- revision v2 -->
+  <rect x="300" y="232" width="446" height="306" rx="8" fill="#eef8f1" stroke="#15803d" stroke-width="1.4"/>
+  <text x="314" y="252" font-size="12" font-weight="700" fill="#14532d">Revision agent-api--v2 · image 1.1 · 100% of traffic</text>
+  <text x="314" y="268" font-size="11" fill="#14532d">a frozen snapshot of the template. It never changes.</text>
+
+  <!-- replicas -->
+  <g>
+    <rect x="312" y="282" width="135" height="136" rx="8" fill="#ffffff" stroke="#15803d"/>
+    <text x="379" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Replica 1</text>
+    <rect x="322" y="310" width="115" height="56" rx="6" fill="#fde9d0" stroke="#c2410c"/>
+    <text x="379" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">container: main</text>
+    <text x="379" y="343" text-anchor="middle" font-size="11" fill="#1f2937">agent-api:1.1</text>
+    <text x="379" y="357" text-anchor="middle" font-size="11" fill="#1f2937">your FastAPI code</text>
+    <rect x="322" y="374" width="115" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="379" y="395" text-anchor="middle" font-size="10.5" fill="#6b7280">sidecar (optional)</text>
+  </g>
+  <g>
+    <rect x="457" y="282" width="135" height="136" rx="8" fill="#ffffff" stroke="#15803d"/>
+    <text x="524" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Replica 2</text>
+    <rect x="467" y="310" width="115" height="56" rx="6" fill="#fde9d0" stroke="#c2410c"/>
+    <text x="524" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">container: main</text>
+    <text x="524" y="343" text-anchor="middle" font-size="11" fill="#1f2937">agent-api:1.1</text>
+    <text x="524" y="357" text-anchor="middle" font-size="11" fill="#1f2937">your FastAPI code</text>
+    <rect x="467" y="374" width="115" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+    <text x="524" y="395" text-anchor="middle" font-size="10.5" fill="#6b7280">sidecar (optional)</text>
+  </g>
+  <g opacity="0.55">
+    <rect x="602" y="282" width="135" height="136" rx="8" fill="#ffffff" stroke="#15803d" stroke-dasharray="5 4"/>
+    <text x="669" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Replica 3</text>
+    <rect x="612" y="310" width="115" height="56" rx="6" fill="#fde9d0" stroke="#c2410c"/>
+    <text x="669" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">container: main</text>
+    <text x="669" y="343" text-anchor="middle" font-size="11" fill="#1f2937">agent-api:1.1</text>
+    <text x="669" y="357" text-anchor="middle" font-size="11" fill="#1f2937">your FastAPI code</text>
+    <text x="669" y="392" text-anchor="middle" font-size="11" fill="#14532d">starting: it got busy</text>
+  </g>
+
+  <g font-size="12" fill="#14532d" text-anchor="middle">
+    <text x="523" y="446" font-weight="700">All replicas run the same image with the same settings.</text>
+    <text x="523" y="468">Busy: the scale rules add replicas, up to max (10).</text>
+    <text x="523" y="488">Quiet: they remove replicas, down to min (0 = no running copy, no usage charge).</text>
+    <text x="523" y="514" fill="#4b5563" font-size="11">Each replica has its own private IP. Its containers share that network and disk.</text>
+  </g>
+
+  <!-- ticket-worker -->
+  <rect x="780" y="136" width="206" height="196" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="883" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Container app:</text>
+  <text x="883" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">ticket-worker</text>
+  <text x="883" y="198" text-anchor="middle" font-size="11" fill="#1f2937">ingress: off (nobody calls it)</text>
+  <text x="883" y="216" text-anchor="middle" font-size="11" fill="#1f2937">scale rule: queue length (KEDA)</text>
+  <rect x="794" y="230" width="178" height="88" rx="6" fill="#eef8f1" stroke="#15803d"/>
+  <text x="883" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Revision ticket-worker--v1</text>
+  <text x="883" y="270" text-anchor="middle" font-size="11" fill="#1f2937">1 replica right now</text>
+  <text x="883" y="288" text-anchor="middle" font-size="11" fill="#1f2937">0 replicas when</text>
+  <text x="883" y="304" text-anchor="middle" font-size="11" fill="#1f2937">the queue is empty</text>
+
+  <!-- edge proxy -->
+  <rect x="780" y="350" width="206" height="112" rx="10" fill="#fde9d0" stroke="#c2410c" stroke-width="1.4"/>
+  <text x="883" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Edge proxy (Envoy)</text>
+  <text x="883" y="392" text-anchor="middle" font-size="11" fill="#1f2937">one for the whole environment</text>
+  <text x="883" y="410" text-anchor="middle" font-size="11" fill="#1f2937">ends HTTPS, then sends each</text>
+  <text x="883" y="426" text-anchor="middle" font-size="11" fill="#1f2937">request to one replica of</text>
+  <text x="883" y="442" text-anchor="middle" font-size="11" fill="#1f2937">the right container app</text>
+  <line x1="780" y1="400" x2="749" y2="400" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="883" y1="478" x2="883" y2="462" stroke="#374151" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="883" y="494" text-anchor="middle" font-size="11" fill="#4b5563">requests from</text>
+  <text x="883" y="508" text-anchor="middle" font-size="11" fill="#4b5563">the internet</text>
+
+  <!-- zoom line -->
+  <text x="520" y="584" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">Zoom in: service → environment → container app → revision → replica → container</text>
+  <text x="520" y="602" text-anchor="middle" font-size="11" fill="#4b5563">Most container apps have one container per replica. Sidecar and init containers are for special cases.</text>
+</svg>

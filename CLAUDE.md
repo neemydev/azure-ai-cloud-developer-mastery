@@ -17,18 +17,19 @@ The agent has five tools. Each one is backed by an exam service:
 
 | Tool | What it does | Backed by | Section |
 |---|---|---|---|
-| `search_knowledge_base` | RAG over FAQ and policies (returns, shipping, warranty) | PostgreSQL + pgvector | 5 |
-| `search_catalogue` | find products by meaning | Cosmos DB vector search | 8 |
-| `lookup_item` | get one product by SKU, e.g. `JKT-204` | Cosmos DB point read | 7 |
-| `add_lead` | save a sales lead | Service Bus queue → Function | 10, 12 |
-| `create_complaint_ticket` | open a support ticket | Service Bus topic → Function, Event Grid | 10-12 |
+| `search_knowledge_base` | RAG over FAQ and policies (returns, shipping, warranty) | PostgreSQL + pgvector | 6 |
+| `search_catalogue` | find products by meaning | Cosmos DB vector search | 9 |
+| `lookup_item` | get one product by SKU, e.g. `JKT-204` | Cosmos DB point read | 8 |
+| `add_lead` | save a sales lead | Service Bus queue → Function | 11, 13 |
+| `create_complaint_ticket` | open a support ticket | Service Bus topic → Function, Event Grid | 11-13 |
 
 **How it grows:** in section 2 all five tools are fakes (data in memory). Each later section swaps one
 fake for the real Azure service. The agent loop stays a small plain Python loop: the exam does not test
 agent code, so the time goes to the Azure services.
 
 Course parts map to exam areas: B = AI data, C = events and Functions, D = containers,
-E = secure and observe, F = capstone and exam prep.
+E = secure and observe, F = capstone and exam prep. Part G (Bicep, then optional Terraform) is our own extra
+after the capstone. It is not on the exam.
 The full curriculum, exam facts and progress: `progress/course-tracker.md`.
 
 ## How we work (from Anthropic's AI-native SDLC playbook)
@@ -107,12 +108,19 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 
 ## Setup facts
 
-- Windows 11. Claude Code runs commands in Git Bash. Python 3.13 with `uv` (pinned in `.python-version`).
-- Docker Desktop is installed. Azure CLI (`az`) and Azure Functions Core Tools (`func`) must be installed
-  by the user (see README "You need").
-- Git repo on branch `main`.
-- **GitHub: PERSONAL account only (`neemydev`), never the work one.**
+- **Two computers, one repo.** The user works on both. Check which one you are on (`uname`) before giving commands.
+  - **Windows 11 laptop** (personal): Claude Code runs commands in Git Bash.
+  - **Mac** (Intel, `x86_64`, macOS; the office gives it to the user, so it also holds work accounts): Claude Code runs commands in zsh.
+    Docker Desktop may not be running. Start it before any Docker step.
+- Python 3.13 with `uv` (pinned in `.python-version`) on both computers.
+- Docker Desktop is installed on both. Azure CLI (`az`) is installed on the Mac. Azure Functions Core Tools (`func`)
+  must be installed by the user (see README "You need").
+- Write commands that work on both (use `uv run ...`, forward slashes). When a command differs (paths, shell syntax),
+  show both versions.
+- Git repo on branch `main`. Before you commit or push on either computer, pull first, so the two copies stay in step.
+- **GitHub: PERSONAL account only (`neemydev`), never the work one.** This matters most on the Mac, which also has work accounts.
   - Commit identity (set locally in this repo): `neemydev <neemydev@gmail.com>`. Never remove the local setting.
+  - On the Mac the remote uses the SSH name `github-personal`. Never change it to the default `github.com`.
 - `.env` is created by the user from `.env.example`. The model and embeddings provider is chosen in the
   first intent (`specs/shop_agent/001-...`).
 
@@ -120,3 +128,8 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 
 - Bash commands whose text contains a `.env` path (even inside a heredoc) are blocked. Write such files with the Write tool.
 - Claude cannot set a `plan.md` to `Approved` (it opens the code gate; the safety check blocks it). Save the plan as `Draft` and ask the user to change the Status line.
+- **Name each Azure part at its exact level. Never blur two levels into one.** Lesson 3 first called a container app
+  "one app", which made it sound like one running container. In fact it is a definition that Azure runs as
+  revisions → replicas → containers. The learner trusts the lessons fully, so a loose definition teaches a wrong
+  idea. Before defining an Azure term in a lesson or the glossary, check its Microsoft Learn page. Say which level
+  it is (service, resource, version, running copy, process). Show the levels in a picture when there are more than two.

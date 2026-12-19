@@ -71,6 +71,7 @@ All code lives in one package: `projects/shop_agent/`. Specs: `specs/shop_agent/
 | Connect to and consume Azure services (20–25%) | C | `add_lead`, `create_complaint_ticket`, the HTTP API |
 | Develop containerized solutions (20–25%) | D | packaging and running the agent in Azure |
 | Secure, monitor, and troubleshoot (20–25%) | E | secrets, settings, tracing, log queries |
+| Not on the exam (our own extra) | G | the whole setup written as code (Bicep, then Terraform) |
 
 **Why this order and not the exam's order:** the exam starts with containers.
 But you need an app before you can put it in a container. So we build the agent and its data first,
@@ -88,20 +89,21 @@ The `azure_cost_guard` hook makes sure only you run commands that create or dele
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 1 | Azure basics: subscription, resource group, region, `az` CLI, a cost budget, how to delete everything. Signing in from Python with `DefaultAzureCredential` and managed identity (idea only). | — | ⬜ |
-| 2 | The agent skeleton: a plain Python loop with the 5 tools, all **fake** (data in memory). Tests with a fake model. | — | ⬜ |
+| 1 | Azure basics: subscription, resource group, region, `az` CLI, a cost budget, how to delete everything. Signing in from Python with `DefaultAzureCredential` and managed identity (idea only). | — | 🟨 |
+| 2 | The agent skeleton: a plain Python loop with the 5 tools, all **fake** (data in memory). Tests with a fake model. | — | ✅ |
+| 3 | The big picture: how Azure is built, layer by layer (regions and zones, Resource Manager, identity, networking, compute, data, observability). The path of one request from your PC to a container app and on to a private database: DNS, VNet, subnets, Container Apps environment, ingress, private endpoints, private DNS, images from ACR. The same pattern in AWS and Google Cloud. Ideas only, with diagrams. | [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) | ✅ |
 
 ## Part B — AI data · exam area 25–30%
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 3 | Embeddings and vector search **by hand**: 6 FAQ chunks, a list of numbers each, cosine similarity in plain Python | — | ⬜ |
-| 4 | PostgreSQL: connect with Python, design the `kb_chunks` and `leads` tables, pick data types, run queries (Docker, then Azure Flexible Server) | [Build and query](https://learn.microsoft.com/en-us/training/modules/build-query-azure-database-postgresql/) | ⬜ |
-| 5 | pgvector: store embeddings, similarity search, RAG with a metadata filter (`WHERE topic = 'returns'`) → real `search_knowledge_base` | [Vector search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/) | ⬜ |
-| 6 | Tune pgvector: HNSW and IVFFlat indexes, compute, memory and storage, connection pooling | [Optimize vector search](https://learn.microsoft.com/en-us/training/modules/optimize-vector-search-azure-database-postgresql/) | ⬜ |
-| 7 | Cosmos DB for NoSQL: the `products` container, partition key, point read → real `lookup_item`. Queries, Request Units (RUs), indexing policies, consistency levels | [Build queries](https://learn.microsoft.com/en-us/training/modules/build-query-azure-cosmos-db/) · [Optimize](https://learn.microsoft.com/en-us/training/modules/optimize-query-performance-azure-cosmos-db/) | ⬜ |
-| 8 | Cosmos DB vector search → real `search_catalogue`. Change feed processor: re-embed a product when its description changes | [Vector search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-cosmos-db/) | ⬜ |
-| 9 | Azure Managed Redis: cache answers, expiry (TTL), invalidation, chat history; a vector index for a "semantic cache" (same question in other words) | [Data operations](https://learn.microsoft.com/en-us/training/modules/implement-data-operations-azure-managed-redis/) · [Vector storage](https://learn.microsoft.com/en-us/training/modules/implement-vector-storage-azure-managed-redis/) | ⬜ |
+| 4 | Embeddings and vector search **by hand**: 6 FAQ chunks, a list of numbers each, cosine similarity in plain Python | — | ⬜ |
+| 5 | PostgreSQL: connect with Python, design the `kb_chunks` and `leads` tables, pick data types, run queries (Docker, then Azure Flexible Server) | [Build and query](https://learn.microsoft.com/en-us/training/modules/build-query-azure-database-postgresql/) | ⬜ |
+| 6 | pgvector: store embeddings, similarity search, RAG with a metadata filter (`WHERE topic = 'returns'`) → real `search_knowledge_base` | [Vector search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/) | ⬜ |
+| 7 | Tune pgvector: HNSW and IVFFlat indexes, compute, memory and storage, connection pooling | [Optimize vector search](https://learn.microsoft.com/en-us/training/modules/optimize-vector-search-azure-database-postgresql/) | ⬜ |
+| 8 | Cosmos DB for NoSQL: the `products` container, partition key, point read → real `lookup_item`. Queries, Request Units (RUs), indexing policies, consistency levels | [Build queries](https://learn.microsoft.com/en-us/training/modules/build-query-azure-cosmos-db/) · [Optimize](https://learn.microsoft.com/en-us/training/modules/optimize-query-performance-azure-cosmos-db/) | ⬜ |
+| 9 | Cosmos DB vector search → real `search_catalogue`. Change feed processor: re-embed a product when its description changes | [Vector search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-cosmos-db/) | ⬜ |
+| 10 | Azure Managed Redis: cache answers, expiry (TTL), invalidation, chat history; a vector index for a "semantic cache" (same question in other words) | [Data operations](https://learn.microsoft.com/en-us/training/modules/implement-data-operations-azure-managed-redis/) · [Vector storage](https://learn.microsoft.com/en-us/training/modules/implement-vector-storage-azure-managed-redis/) | ⬜ |
 
 Exam skills covered: every bullet under "Develop AI solutions by using Azure data management services".
 Course extra (not in the skills list): Redis event messaging.
@@ -110,19 +112,19 @@ Course extra (not in the skills list): Redis event messaging.
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 10 | Service Bus: `add_lead` sends to the `leads` queue; `create_complaint_ticket` sends to the `complaints` topic with subscriptions (all tickets, urgent only). The dead-letter queue | [Service Bus](https://learn.microsoft.com/en-us/training/modules/queue-process-operations-service-bus/) | ⬜ |
-| 11 | Event Grid: a custom `TicketCreated` event, filters (only `severity = high`), retries | [Event Grid](https://learn.microsoft.com/en-us/training/modules/event-driven-workflows-event-grid/) | ⬜ |
-| 12 | Azure Functions: an HTTP `POST /chat` API for the agent, Service Bus triggers that save leads and tickets, bindings, configure and deploy a function app | [Functions](https://learn.microsoft.com/en-us/training/modules/build-backends-azure-functions/) | ⬜ |
-| 13 | Course extras (optional): Durable Functions, and Web PubSub to stream agent replies to a browser | [Durable](https://learn.microsoft.com/en-us/training/modules/orchestrate-durable-functions/) · [Web PubSub](https://learn.microsoft.com/en-us/training/modules/real-time-ai-web-pubsub/) | ⬜ |
+| 11 | Service Bus: `add_lead` sends to the `leads` queue; `create_complaint_ticket` sends to the `complaints` topic with subscriptions (all tickets, urgent only). The dead-letter queue | [Service Bus](https://learn.microsoft.com/en-us/training/modules/queue-process-operations-service-bus/) | ⬜ |
+| 12 | Event Grid: a custom `TicketCreated` event, filters (only `severity = high`), retries | [Event Grid](https://learn.microsoft.com/en-us/training/modules/event-driven-workflows-event-grid/) | ⬜ |
+| 13 | Azure Functions: an HTTP `POST /chat` API for the agent, Service Bus triggers that save leads and tickets, bindings, configure and deploy a function app | [Functions](https://learn.microsoft.com/en-us/training/modules/build-backends-azure-functions/) | ⬜ |
+| 14 | Course extras (optional): Durable Functions, and Web PubSub to stream agent replies to a browser | [Durable](https://learn.microsoft.com/en-us/training/modules/orchestrate-durable-functions/) · [Web PubSub](https://learn.microsoft.com/en-us/training/modules/real-time-ai-web-pubsub/) | ⬜ |
 
 ## Part D — Containers · exam area 20–25%
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 14 | A minimal FastAPI app for the agent (`POST /chat`, a health check, settings from environment variables). Docker by hand (the agent API in a container), then Azure Container Registry: build, store, tag (version) images, and ACR Tasks | [ACR](https://learn.microsoft.com/en-us/training/modules/store-manage-containers-azure-container-registry/) | ⬜ |
-| 15 | App Service for containers: environment variables and secrets | [App Service](https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-app-service/) | ⬜ |
-| 16 | Container Apps: environments, revisions, KEDA scaling (more ticket workers when the queue grows) | [Deploy](https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-container-apps/) · [Manage](https://learn.microsoft.com/en-us/training/modules/manage-containers-azure-container-apps/) · [Scale](https://learn.microsoft.com/en-us/training/modules/scale-containers-azure-container-apps/) | ⬜ |
-| 17 | AKS: deploy the agent with manifest files, then troubleshoot with logs, events and connectivity checks (AKS and Container Apps) | [Deploy](https://learn.microsoft.com/en-us/training/modules/deploy-apps-azure-kubernetes-service/) · [Configure](https://learn.microsoft.com/en-us/training/modules/configure-apps-azure-kubernetes-service/) · [Monitor](https://learn.microsoft.com/en-us/training/modules/monitor-apps-azure-kubernetes-service/) | ⬜ |
+| 15 | A minimal FastAPI app for the agent (`POST /chat`, a health check, settings from environment variables). Docker by hand (the agent API in a container), then Azure Container Registry: build, store, tag (version) images, and ACR Tasks | [ACR](https://learn.microsoft.com/en-us/training/modules/store-manage-containers-azure-container-registry/) | ⬜ |
+| 16 | App Service for containers: environment variables and secrets | [App Service](https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-app-service/) | ⬜ |
+| 17 | Container Apps: environments, revisions, KEDA scaling (more ticket workers when the queue grows) | [Deploy](https://learn.microsoft.com/en-us/training/modules/deploy-containers-azure-container-apps/) · [Manage](https://learn.microsoft.com/en-us/training/modules/manage-containers-azure-container-apps/) · [Scale](https://learn.microsoft.com/en-us/training/modules/scale-containers-azure-container-apps/) | ⬜ |
+| 18 | AKS: deploy the agent with manifest files, then troubleshoot with logs, events and connectivity checks (AKS and Container Apps) | [Deploy](https://learn.microsoft.com/en-us/training/modules/deploy-apps-azure-kubernetes-service/) · [Configure](https://learn.microsoft.com/en-us/training/modules/configure-apps-azure-kubernetes-service/) · [Monitor](https://learn.microsoft.com/en-us/training/modules/monitor-apps-azure-kubernetes-service/) | ⬜ |
 
 Course extras (not in the skills list): App Service sidecars, Container Apps dynamic sessions.
 FastAPI stays minimal here on purpose. Deep FastAPI (auth, database migrations, workers, scaling)
@@ -132,14 +134,30 @@ goes in a separate repo later, built for the same Pine & Peak store.
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 18 | Key Vault: store and read the model key and DB password from Python, rotation, managed identity | [Key Vault](https://learn.microsoft.com/en-us/training/modules/manage-app-secrets-key-vault/) | ⬜ |
-| 19 | App Configuration: model name, prompt version, a feature flag (turn `add_lead` on or off), Key Vault references | [App Configuration](https://learn.microsoft.com/en-us/training/modules/manage-app-settings-app-config/) | ⬜ |
-| 20 | OpenTelemetry: trace one chat across the agent, a tool, the queue and the function (Application Insights) | [OpenTelemetry](https://learn.microsoft.com/en-us/training/modules/instrument-app-opentelemetry/) | ⬜ |
-| 21 | KQL: queries over logs and metrics (slow tools, failed tickets, tokens per chat) | [Logs and metrics](https://learn.microsoft.com/en-us/training/modules/analyze-telemetry-logs-metrics/) | ⬜ |
+| 19 | Key Vault: store and read the model key and DB password from Python, rotation, managed identity | [Key Vault](https://learn.microsoft.com/en-us/training/modules/manage-app-secrets-key-vault/) | ⬜ |
+| 20 | App Configuration: model name, prompt version, a feature flag (turn `add_lead` on or off), Key Vault references | [App Configuration](https://learn.microsoft.com/en-us/training/modules/manage-app-settings-app-config/) | ⬜ |
+| 21 | OpenTelemetry: trace one chat across the agent, a tool, the queue and the function (Application Insights) | [OpenTelemetry](https://learn.microsoft.com/en-us/training/modules/instrument-app-opentelemetry/) | ⬜ |
+| 22 | KQL: queries over logs and metrics (slow tools, failed tickets, tokens per chat) | [Logs and metrics](https://learn.microsoft.com/en-us/training/modules/analyze-telemetry-logs-metrics/) | ⬜ |
 
 ## Part F — Capstone and exam
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 22 | Capstone: the full Pine & Peak shop agent, deployed end to end, then deleted | — | ⬜ |
-| 23 | Exam prep: practice assessment, exam sandbox, fix weak areas, book the exam | [Practice assessment](http://aka.ms/AI200-PA) | ⬜ |
+| 23 | Capstone: the full Pine & Peak shop agent, deployed end to end, then deleted | — | ⬜ |
+| 24 | Exam prep: practice assessment, exam sandbox, fix weak areas, book the exam | [Practice assessment](http://aka.ms/AI200-PA) | ⬜ |
+
+## Part G — Infrastructure as code · not on the exam, our own extra
+
+Until now we made every resource by hand (the `az` CLI and the portal). In this part we write the whole
+Pine & Peak setup **as code in files**. One command builds it. One command deletes it. The files go in git,
+so you can see what changed and why. We do it **after the capstone**, when you know every service.
+Exam prep (24) stays before it, so the exam is not delayed. You may swap the order if you prefer.
+
+| # | Section | Microsoft Learn | Status |
+|---|---|---|---|
+| 25 | **Bicep.** What it is and how a Bicep file is built: parameters, variables, resources, modules, outputs. Make the resource group in code (`targetScope = 'subscription'`). Place each service in the file: Container Registry (ACR), PostgreSQL, Cosmos DB (account, database, container), Service Bus (queue, topic, subscriptions), Event Grid, Function app, Container Apps, Key Vault, App Configuration, Application Insights, **Azure OpenAI account and its model deployments** (`Microsoft.CognitiveServices/accounts` with a child `deployments` resource), managed identities and role assignments. Preview with `what-if`, deploy, then delete. | [Fundamentals of Bicep](https://learn.microsoft.com/training/paths/fundamentals-bicep/) · [Create resource groups with Bicep](https://learn.microsoft.com/azure/azure-resource-manager/bicep/create-resource-group) · [What-if](https://learn.microsoft.com/azure/azure-resource-manager/bicep/deploy-what-if) | ⬜ |
+| 26 | **Terraform (optional).** The same Pine & Peak setup in Terraform: providers, `init` / `plan` / `apply` / `destroy`, the state file. Then compare it with Bicep: what is the same, what is different, when to pick which. | [Terraform on Azure](https://learn.microsoft.com/azure/developer/terraform/) | ⬜ |
+
+**Where it runs:** writing and checking a Bicep file (`az bicep build`, the linter) works on your Mac for free.
+`what-if` and deploying need a real Azure subscription. Bicep itself costs nothing. You pay for the resources it
+creates, so the same rule holds: deploy, test, delete the resource group the same day.

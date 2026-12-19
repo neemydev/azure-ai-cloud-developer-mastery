@@ -2,10 +2,19 @@ version = 1
 revision = 3
 requires-python = ">=3.13"
 
+[manifest]
+members = [
+    "azure-ai-cloud-developer-mastery",
+    "shop-agent",
+]
+
 [[package]]
 name = "azure-ai-cloud-developer-mastery"
 version = "0.1.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "shop-agent" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -14,6 +23,7 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "shop-agent", editable = "projects/shop_agent" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -93,3 +103,8 @@ sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a6
 wheels = [
     { url = "https://files.pythonhosted.org/packages/27/2d/e600d8f47597a803641704aba367c7266cd621f86561ec36da9888f160ec/pytest_asyncio-1.5.0-py3-none-any.whl", hash = "sha256:557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d", size = 17215, upload-time = "2026-11-12T16:35:48.446Z" },
 ]
+
+[[package]]
+name = "shop-agent"
+version = "0.1.0"
+source = { editable = "projects/shop_agent" }

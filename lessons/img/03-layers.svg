@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">The layers every Azure app sits on</text>
+  <text x="480" y="56" text-anchor="middle" font-size="13" fill="#4b5563">Read from the bottom up: each layer stands on the one below. Identity and Observe touch every layer.</text>
+
+  <!-- Identity: left side bar -->
+  <rect x="20" y="76" width="150" height="524" rx="10" fill="#fff4c2" stroke="#a16207" stroke-width="1.5"/>
+  <text x="95" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">Identity</text>
+  <text x="95" y="123" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">&amp; access</text>
+  <text x="95" y="160" text-anchor="middle" font-size="13" fill="#1f2937">
+    <tspan x="95" dy="0">Microsoft Entra ID</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">(the tenant: who</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">exists)</tspan>
+    <tspan x="95" dy="30">Azure RBAC roles</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">(what each one</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">may do, and where)</tspan>
+    <tspan x="95" dy="30">Managed identities</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">(an app's own</tspan>
+    <tspan x="95" dy="17" fill="#4b5563">badge, no password)</tspan>
+  </text>
+  <text x="95" y="480" text-anchor="middle" font-size="12" font-style="italic" fill="#713f12">
+    <tspan x="95" dy="0">Pine &amp; Peak:</tspan>
+    <tspan x="95" dy="16">the agent API reads</tspan>
+    <tspan x="95" dy="16">Key Vault with its</tspan>
+    <tspan x="95" dy="16">managed identity</tspan>
+  </text>
+
+  <!-- Observe: right side bar -->
+  <rect x="790" y="76" width="150" height="524" rx="10" fill="#dff3f1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="865" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#134e4a">Observe</text>
+  <text x="865" y="160" text-anchor="middle" font-size="13" fill="#1f2937">
+    <tspan x="865" dy="0">Azure Monitor</tspan>
+    <tspan x="865" dy="17" fill="#4b5563">(the umbrella)</tspan>
+    <tspan x="865" dy="30">Log Analytics</tspan>
+    <tspan x="865" dy="17" fill="#4b5563">(where logs live,</tspan>
+    <tspan x="865" dy="17" fill="#4b5563">queried with KQL)</tspan>
+    <tspan x="865" dy="30">Application Insights</tspan>
+    <tspan x="865" dy="17" fill="#4b5563">(a trace of every</tspan>
+    <tspan x="865" dy="17" fill="#4b5563">request)</tspan>
+  </text>
+  <text x="865" y="480" text-anchor="middle" font-size="12" font-style="italic" fill="#134e4a">
+    <tspan x="865" dy="0">Pine &amp; Peak:</tspan>
+    <tspan x="865" dy="16">one chat traced from</tspan>
+    <tspan x="865" dy="16">agent → tool → queue</tspan>
+    <tspan x="865" dy="16">→ function</tspan>
+  </text>
+
+  <!-- Top row: compute, data, AI -->
+  <rect x="185" y="76" width="190" height="188" rx="10" fill="#fde9d0" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="280" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">5a · Compute</text>
+  <text x="280" y="120" text-anchor="middle" font-size="12" fill="#7c2d12">where your code runs</text>
+  <text x="280" y="148" text-anchor="middle" font-size="13" fill="#1f2937">
+    <tspan x="280" dy="0">Container Apps</tspan>
+    <tspan x="280" dy="18">Functions · App Service</tspan>
+    <tspan x="280" dy="18">AKS (Kubernetes)</tspan>
+    <tspan x="280" dy="18">Container Registry</tspan>
+    <tspan x="280" dy="16" fill="#4b5563" font-size="12">(stores the images)</tspan>
+  </text>
+  <text x="280" y="250" text-anchor="middle" font-size="12" font-style="italic" fill="#7c2d12">P&amp;P: agent API, ticket worker</text>
+
+  <rect x="385" y="76" width="190" height="188" rx="10" fill="#efe0f7" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="480" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#581c87">5b · Data &amp; messaging</text>
+  <text x="480" y="120" text-anchor="middle" font-size="12" fill="#581c87">where data lives and moves</text>
+  <text x="480" y="148" text-anchor="middle" font-size="13" fill="#1f2937">
+    <tspan x="480" dy="0">PostgreSQL · Cosmos DB</tspan>
+    <tspan x="480" dy="18">Managed Redis</tspan>
+    <tspan x="480" dy="18">Service Bus</tspan>
+    <tspan x="480" dy="18">Event Grid</tspan>
+  </text>
+  <text x="480" y="250" text-anchor="middle" font-size="12" font-style="italic" fill="#581c87">P&amp;P: FAQ, products, tickets</text>
+
+  <rect x="585" y="76" width="190" height="188" rx="10" fill="#fbe0e6" stroke="#be123c" stroke-width="1.5"/>
+  <text x="680" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#881337">5c · AI models</text>
+  <text x="680" y="120" text-anchor="middle" font-size="12" fill="#881337">the "brain" you call</text>
+  <text x="680" y="148" text-anchor="middle" font-size="13" fill="#1f2937">
+    <tspan x="680" dy="0">Azure OpenAI</tspan>
+    <tspan x="680" dy="18">in Microsoft Foundry</tspan>
+    <tspan x="680" dy="26" fill="#4b5563" font-size="12">chat models and</tspan>
+    <tspan x="680" dy="16" fill="#4b5563" font-size="12">embedding models</tspan>
+  </text>
+  <text x="680" y="250" text-anchor="middle" font-size="12" font-style="italic" fill="#881337">P&amp;P: the agent's model</text>
+
+  <!-- Network -->
+  <rect x="185" y="276" width="590" height="100" rx="10" fill="#d9f0e3" stroke="#15803d" stroke-width="1.5"/>
+  <text x="480" y="302" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">4 · Network — who can reach whom</text>
+  <text x="480" y="326" text-anchor="middle" font-size="13" fill="#1f2937">Virtual network (VNet) · subnets · network security groups (NSGs)</text>
+  <text x="480" y="345" text-anchor="middle" font-size="13" fill="#1f2937">DNS (public and private) · private endpoints · ingress (the front door of an app)</text>
+  <text x="480" y="366" text-anchor="middle" font-size="12" font-style="italic" fill="#14532d">P&amp;P: only the agent API faces the internet; the databases have private addresses</text>
+
+  <!-- Resource Manager -->
+  <rect x="185" y="388" width="590" height="100" rx="10" fill="#dbe7f5" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="480" y="414" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">2 · Management — Azure Resource Manager (the "control plane")</text>
+  <text x="480" y="438" text-anchor="middle" font-size="13" fill="#1f2937">Every create, change and delete goes through it: the portal, the az CLI, Bicep</text>
+  <text x="480" y="457" text-anchor="middle" font-size="13" fill="#1f2937">Boxes: management groups → subscriptions → resource groups → resources</text>
+  <text x="480" y="478" text-anchor="middle" font-size="12" font-style="italic" fill="#1e3a8a">P&amp;P: az group create --name rg-pinepeak … is a request to Resource Manager</text>
+
+  <!-- Physical -->
+  <rect x="185" y="500" width="590" height="100" rx="10" fill="#ece7de" stroke="#78716c" stroke-width="1.5"/>
+  <text x="480" y="526" text-anchor="middle" font-size="15" font-weight="700" fill="#44403c">1 · Physical — where it all really lives</text>
+  <text x="480" y="550" text-anchor="middle" font-size="13" fill="#1f2937">Geographies → regions (e.g. swedencentral) → availability zones → datacenters</text>
+  <text x="480" y="569" text-anchor="middle" font-size="13" fill="#1f2937">An availability zone = separate datacenters with their own power, cooling and network</text>
+  <text x="480" y="590" text-anchor="middle" font-size="12" font-style="italic" fill="#44403c">P&amp;P: one region for everything, so calls stay fast and cheap</text>
+
+  <!-- small layer numbers for the side bars -->
+  <text x="95" y="590" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">3 · all layers</text>
+  <text x="865" y="590" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">6 · all layers</text>
+</svg>

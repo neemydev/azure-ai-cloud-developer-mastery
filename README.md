@@ -58,7 +58,7 @@ All code is in [`projects/shop_agent/`](projects/). Each part of the course cove
 | 📦 | D — Containers | the agent in Container Registry, App Service, Container Apps, AKS | 20–25% |
 | 🔐 | E — Secure and observe | Key Vault, App Configuration, OpenTelemetry, KQL | 20–25% |
 
-The full 23-section curriculum, mapped to the exam skills: [`progress/course-tracker.md`](progress/course-tracker.md).
+The full 26-section curriculum, mapped to the exam skills: [`progress/course-tracker.md`](progress/course-tracker.md).
 New to these words? See the [glossary](GLOSSARY.md).
 
 ## 🚀 Quick start

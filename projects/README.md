@@ -8,10 +8,10 @@ The agent has five tools. They start as fakes (data in memory) and become real A
 
 | Tool | Real service | Section |
 |---|---|---|
-| `search_knowledge_base` | PostgreSQL + pgvector | 5 |
-| `lookup_item` | Cosmos DB point read | 7 |
-| `search_catalogue` | Cosmos DB vector search | 8 |
-| `add_lead` | Service Bus queue → Function | 10, 12 |
-| `create_complaint_ticket` | Service Bus topic → Function, Event Grid | 10-12 |
+| `search_knowledge_base` | PostgreSQL + pgvector | 6 |
+| `lookup_item` | Cosmos DB point read | 8 |
+| `search_catalogue` | Cosmos DB vector search | 9 |
+| `add_lead` | Service Bus queue → Function | 11, 13 |
+| `create_complaint_ticket` | Service Bus topic → Function, Event Grid | 11-13 |
 
 Later parts package it (containers), then secure and trace it. Full map: `progress/course-tracker.md`.

@@ -1,0 +1,13 @@
+# The Pine & Peak shop agent: one package in the uv workspace (see the root pyproject.toml).
+[project]
+name = "shop-agent"
+version = "0.1.0"
+description = "RAG support agent for Pine & Peak Outfitters (a made-up outdoor gear store)"
+requires-python = ">=3.13"
+# Empty on purpose: section 2 uses only the Python standard library.
+dependencies = []
+
+# How uv turns src/shop_agent/ into an installable package.
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"
