@@ -52,8 +52,12 @@ A small section may use a spec folder with only `plan.md`.
 - **Simple code.** Write the smallest plain code that shows the idea. A beginner should see the idea
   in one read of one short file. No extras (error mapping, CLI flags, retries, pretty output) unless the
   user asks or something actually breaks. Mention possible hardening in plain words instead.
-- **Docs, not memory.** Azure changes fast. Before writing Azure code or commands, check the
-  `microsoft-learn` MCP server (Microsoft Learn docs and code samples) and the exam module for that section.
+- **Docs, not memory. This is strict.** The user depends fully on what Claude writes. Before writing a lesson, Azure
+  code or a command, read the official pages in the same session: the AI-200 module for that section and the docs
+  page of each service (`microsoft-learn` MCP server). Can't reach them? Stop and say so. No official page confirms
+  a fact? Leave it out or mark it "Not confirmed by Microsoft".
+- **Every lesson ends with `## Official sources`**: the official module unit by unit, to read side by side, and the
+  page behind each fact. `tests/test_lessons.py` checks that it is there. Steps: `.claude/commands/lesson.md`.
 - **By hand first.** Build each idea in plain Python before using the Azure service that does it
   (for example: cosine similarity on a list before pgvector, a Python list before a Service Bus queue).
   Then name what the service saved us.
@@ -77,10 +81,12 @@ A small section may use a spec folder with only `plan.md`.
 - **No work code here.** This repo is public. Never copy code, names, prompts or data from the user's
   work projects into it. Use made-up examples.
 
-## Glossary
+## Quick recap
 
-`GLOSSARY.md` — one file, grouped by topic, A-Z inside each group. Each entry: 2-3 simple lines.
-Add terms the user asks for. When a new key term comes up, **suggest** adding it (don't add without asking).
+`RECAP.md`: everything learned so far, in lesson order. It replaced the glossary, which the user never read.
+Claude adds a part right after each new lesson, without asking: one summary line, then **at most 8** short points.
+Only the key ideas and exam traps. Explain a term inside its point. No A-Z lists, no tables. Every fact must already
+be in the lesson. If a lesson changes, fix its recap too.
 
 ## Commands
 
@@ -131,5 +137,5 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 - **Name each Azure part at its exact level. Never blur two levels into one.** Lesson 3 first called a container app
   "one app", which made it sound like one running container. In fact it is a definition that Azure runs as
   revisions → replicas → containers. The learner trusts the lessons fully, so a loose definition teaches a wrong
-  idea. Before defining an Azure term in a lesson or the glossary, check its Microsoft Learn page. Say which level
+  idea. Before defining an Azure term in a lesson or the recap, check its Microsoft Learn page. Say which level
   it is (service, resource, version, running copy, process). Show the levels in a picture when there are more than two.

@@ -627,3 +627,21 @@ using **managed identities and RBAC**, and troubleshooting **connectivity**. Que
    replicas of that new revision.
 
 </details>
+
+## Official sources
+
+**Checked:** 2026-12-19 (the day it was written). On 2026-12-30 only the links were tested. The facts were not checked again.
+
+### Read next to this lesson
+
+The official AI-200 course has **no module** for this big picture. These official pages cover the same ideas:
+
+| Official page | Matches this part of the lesson |
+|---|---|
+| [Describe the core architectural components of Azure](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/) | Datacentres, regions, zones, subscriptions, resource groups |
+| [Networking in Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/networking) | The path of one request |
+| [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/) | More reference designs |
+
+### Docs used for the facts
+
+Each source is linked inside the lesson, next to the part that uses it. Look for the lines that start with "Source".

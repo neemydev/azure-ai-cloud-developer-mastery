@@ -59,7 +59,7 @@ All code is in [`projects/shop_agent/`](projects/). Each part of the course cove
 | 🔐 | E — Secure and observe | Key Vault, App Configuration, OpenTelemetry, KQL | 20–25% |
 
 The full 26-section curriculum, mapped to the exam skills: [`progress/course-tracker.md`](progress/course-tracker.md).
-New to these words? See the [glossary](GLOSSARY.md).
+Want the short version? See the [quick recap](RECAP.md).
 
 ## 🚀 Quick start
 
@@ -99,7 +99,7 @@ lesson  →  intent.md  →  spec.md  →  plan.md  →  build  →  tested
 ├── specs/               # intent → spec → plan for every feature
 ├── tests/               # repo-level tests (the hooks)
 ├── progress/            # learning diary and curriculum tracker
-└── GLOSSARY.md          # every key term, in 2-3 simple lines
+└── RECAP.md             # quick recap: short points per lesson, in order
 ```
 
 ## 📚 Learning notes
@@ -108,7 +108,7 @@ lesson  →  intent.md  →  spec.md  →  plan.md  →  build  →  tested
 |---|---|
 | 📘 Curriculum | [`progress/course-tracker.md`](progress/course-tracker.md) |
 | 📝 Lesson notes | [`lessons/`](lessons/) |
-| 📖 Glossary | [`GLOSSARY.md`](GLOSSARY.md) |
+| ⚡ Quick recap | [`RECAP.md`](RECAP.md) |
 | 📅 Learning diary | [`progress/log.md`](progress/log.md) |
 | 🎓 Exam | [Study guide](https://aka.ms/AI200-StudyGuide) · [Course AI-200T00](https://learn.microsoft.com/en-us/training/courses/ai-200t00) · [Practice assessment](http://aka.ms/AI200-PA) |
 | 🧪 How we work | [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook) |

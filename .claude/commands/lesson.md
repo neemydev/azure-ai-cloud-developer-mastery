@@ -6,9 +6,15 @@ argument-hint: <section number or topic, e.g. 4 or "pgvector">
 The user wants to learn: $ARGUMENTS
 
 1. Find the section in `progress/course-tracker.md`. If it is not clear which one, ask.
-2. Check the facts first. Search the `microsoft-learn` MCP server for the Azure service, and read the
-   Microsoft Learn module linked in the tracker. Also check which study guide bullets this section covers
-   (https://aka.ms/AI200-StudyGuide). For plain Python topics, no docs are needed.
+2. **Read the official pages BEFORE writing anything. Never write Azure facts from memory.** The learner depends
+   fully on these lessons. In this session, with the `microsoft-learn` MCP server:
+   - Fetch the official AI-200 module linked in the tracker, and **every unit** in it (not only the first page).
+   - Fetch the docs page of each Azure service, limit, default, command and SDK call the lesson will mention.
+   - Check which study guide bullets this section covers (https://aka.ms/AI200-StudyGuide).
+   - If the course has no module for the topic, say so, and read the closest official page.
+   - A plain Python topic can use our own example, but every Azure fact in it still needs an official page.
+   - If the pages can't be reached, **stop and tell the user**. Do not write the lesson from memory.
+   - If no official page confirms a fact, leave it out, or mark it "Not confirmed by Microsoft".
 3. Teach it as an instructor, for a beginner, in simple words:
    - the main idea in 2-3 lines,
    - why it matters (what breaks without it),
@@ -17,6 +23,12 @@ The user wants to learn: $ARGUMENTS
    - what it costs in Azure, and how to run it locally for free,
    - 2-3 things the exam likes to ask about it (limits, defaults, "which service would you pick").
 4. Save the lesson as `lessons/NN-<topic>.md` (NN = section number), using the shape in `lessons/README.md`.
+   It must end with `## Official sources`: the official module unit by unit (so the user can read both side by
+   side), and the docs page behind each fact. Link only pages you opened.
+   Then check the lesson:
+   - Compare it with every unit of the module. A unit we don't cover is listed with the reason or the later section.
+   - Compare every Azure fact (names, numbers, defaults, commands, error names) with its page.
+   - Run `uv run pytest tests/test_lessons.py` and show the output.
 5. Suggest one small "try it yourself" task, and the spec it leads to (`/new-spec <project> <idea>`).
-6. Suggest glossary terms that came up. Add them only if the user says yes.
+6. Add the lesson to `RECAP.md`, in lesson order: one summary line, then at most 8 short points (rules in `CLAUDE.md`).
 7. Mark the section "in progress" in `progress/course-tracker.md`.

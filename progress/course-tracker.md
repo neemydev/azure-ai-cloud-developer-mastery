@@ -97,7 +97,7 @@ The `azure_cost_guard` hook makes sure only you run commands that create or dele
 
 | # | Section | Microsoft Learn | Status |
 |---|---|---|---|
-| 4 | Embeddings and vector search **by hand**: 6 FAQ chunks, a list of numbers each, cosine similarity in plain Python | — | ⬜ |
+| 4 | Embeddings and vector search **by hand**: 6 FAQ chunks, a list of numbers each, cosine similarity in plain Python | — | 🟨 |
 | 5 | PostgreSQL: connect with Python, design the `kb_chunks` and `leads` tables, pick data types, run queries (Docker, then Azure Flexible Server) | [Build and query](https://learn.microsoft.com/en-us/training/modules/build-query-azure-database-postgresql/) | ⬜ |
 | 6 | pgvector: store embeddings, similarity search, RAG with a metadata filter (`WHERE topic = 'returns'`) → real `search_knowledge_base` | [Vector search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/) | ⬜ |
 | 7 | Tune pgvector: HNSW and IVFFlat indexes, compute, memory and storage, connection pooling | [Optimize vector search](https://learn.microsoft.com/en-us/training/modules/optimize-vector-search-azure-database-postgresql/) | ⬜ |

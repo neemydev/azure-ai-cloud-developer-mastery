@@ -1,6 +1,8 @@
 # Lessons
 
 One note per curriculum section, written by `/lesson` **before** any code for that section.
+Azure facts come from Microsoft's official pages, never from Claude's memory (rules: `.claude/commands/lesson.md`).
+`tests/test_lessons.py` fails if a lesson has no official sources at the end.
 They are the textbook of this repo: read them again before an interview or a new project.
 
 File name: `NN-<topic>.md`, for example `06-pgvector.md`.
@@ -37,6 +39,19 @@ What it builds on, and what comes next.
 One small task.
 
 ## Check yourself
-2-3 questions. The answers are at the bottom, folded:
+2-3 questions. The answers are folded:
 <details><summary>Answers</summary>...</details>
+
+## Official sources
+**Checked:** YYYY-MM-DD, against the Microsoft pages below.
+
+### Read next to this lesson
+The official AI-200 module for this topic, unit by unit, and where each unit is covered:
+| Official unit | Where we cover it |
+A unit we skip is listed too, with the reason. If the course has no module for the topic, say so
+and link the closest official page.
+
+### Docs used for the facts
+- <fact>: [<page title>](<Microsoft Learn link>)
+Say which parts are our own example. List any fact Microsoft's pages do not confirm.
 ```

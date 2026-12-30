@@ -88,6 +88,9 @@ name, what it does, and what inputs it takes. That is how the model decides whic
 providers call this "tool use" or "function calling". The fake model skips this, because its script already
 knows what to ask for.
 
+One more difference: some real models can ask for **several tools in one reply**. Our small loop runs one tool per
+round, which is enough to learn the idea.
+
 ## In code
 
 This is the whole idea in about 70 lines. Today it is only a lesson script. It is not part of the project yet,
@@ -221,7 +224,7 @@ Each one picks a different service for a reason:
 |---|---|---|
 | Find FAQ text by meaning | PostgreSQL + pgvector | A relational database that can also search vectors |
 | Find products by meaning, with lots of JSON items | Cosmos DB vector search | A document database that scales and can also search vectors |
-| Get **one** product when you know its SKU | Cosmos DB point read | Reading one item by its key is the cheapest, fastest read |
+| Get **one** product when you know its SKU | Cosmos DB point read | Reading one item by its ID and partition key is the cheapest, fastest read |
 | Save a lead, and one worker handles each lead | Service Bus **queue** | One message goes to one consumer |
 | Save a ticket, and many parties want a copy | Service Bus **topic** | One message goes to many subscriptions |
 
@@ -277,3 +280,22 @@ decides which real model we use later. The tests do not need a real model, so we
    inside of the function changes.
 
 </details>
+
+## Official sources
+
+**Checked:** 2026-12-30, against the Microsoft pages below.
+
+### Read next to this lesson
+
+The official AI-200 course has **no module** about agent loops, because the exam does not test them.
+The closest official page is
+[How to use function calling](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/function-calling). It shows the same idea with a real
+model: the model asks, your program runs the function, and you send the result back.
+
+### Docs used for the facts
+
+- The model only asks, our program runs the tool: [Function calling](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/function-calling)
+- Point read: [Optimize request cost in Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/optimize-cost-reads-writes)
+- Queue or topic: [Service Bus queues, topics, and subscriptions](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions)
+
+The agent loop, the five tools and the shop data are **our own example**. They do not come from Microsoft.

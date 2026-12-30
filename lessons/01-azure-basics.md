@@ -12,8 +12,9 @@ Everything you make in Azure is a **resource** (one service, like a database). E
 Every later section creates resources: a PostgreSQL server, a Cosmos DB account, a Service Bus.
 Without these basics, three things go wrong:
 
-- **You lose money.** A resource you forgot keeps costing money every hour. There is no "off" switch for the
-  whole account.
+- **You lose money.** A resource you forgot keeps costing money every hour. On a pay-as-you-go
+  subscription, nothing stops it for you. (A new **free account** is different: it has a **spending limit**. When
+  the free credit is used up, Azure disables your services.)
 - **You can't clean up.** If you made 6 resources and forgot one, you must hunt for it by hand.
   A resource group lets you delete all 6 with one command.
 - **Your code can't sign in.** Python code must prove who it is before Azure lets it read data.
@@ -197,7 +198,8 @@ An ID card alone opens no door. You must also say which doors it opens.
 **Pine & Peak examples.**
 
 - *System-assigned:* the ticket Function has its own badge. Only that Function can use it. Delete the Function
-  and the badge and its permissions are gone. A log can say "this exact Function did that".
+  and Azure deletes the badge too, so nobody can use it any more. But the **role assignment** (the permission
+  entry) stays in the list as "Identity not found". You delete that entry by hand. A log can say "this exact Function did that".
 - *User-assigned:* the agent API and the ticket Function both need Key Vault. Make **one** badge, `id-pinepeak`,
   and hang it on both. You do **one** role assignment, not two. With 10 apps, that is a big saving.
 - *The timing trap:* a system-assigned badge does not exist until its resource exists. So you cannot give it
@@ -246,11 +248,11 @@ print("Signed in. Token expires at:", token.expires_on)
 
 - Line 1: load the class from the `azure-identity` package.
 - Line 3: make the credential. Nothing happens yet. It only gets ready.
-- Line 4: ask Microsoft Entra ID for a **token** — a short-lived pass (about 1 hour) that says "this is
+- Line 4: ask Microsoft Entra ID for a **token** — a short-lived pass (usually 60 to 90 minutes) that says "this is
   you". The web address says which part of Azure the pass is for (here: Azure's "manage resources" part).
   On your laptop, it finds your `az login` and uses it.
 - Line 5: if we get here, sign-in worked. If you forgot `az login`, line 4 fails with
-  `CredentialUnavailableError` and a list of every place it tried.
+  `ClientAuthenticationError` and a list of every place it tried.
 
 Notice what is **not** in the code: no password, no key, no `.env`.
 
@@ -325,3 +327,30 @@ You already have the `az` CLI (version 2.87). In your own terminal (Claude doesn
    Same code. (You do still need to give the identity permission — a role assignment.)
 
 </details>
+
+## Official sources
+
+**Checked:** 2026-12-30, against the Microsoft pages below.
+
+### Read next to this lesson
+
+The official AI-200 course has **no module** for these basics. It expects you to know them already.
+These free modules come from Microsoft's beginner course (Azure Fundamentals) and cover the same ideas:
+
+| Official module | Matches this part of the lesson |
+|---|---|
+| [Describe the core architectural components of Azure](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/) | Parts 1 and 2: the four boxes, regions |
+| [Describe cost management in Azure](https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/) | Part 4: watching costs. It also covers tags and the pricing calculator |
+| [Describe Azure identity, access, and security](https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/) | Part 5: Entra ID and roles. Its unit list doesn't name managed identity, so use the docs below for that |
+
+### Docs used for the facts
+
+- Resource groups: [What is Azure Resource Manager?](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
+- Regions: [Select Azure regions](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/regions)
+- Budgets: [Create and manage budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
+- Free account limit: [Azure spending limit](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/spending-limit)
+- Sign-in order: [Credential chains in Python](https://learn.microsoft.com/en-us/azure/developer/python/sdk/authentication/credential-chains)
+- The sign-in error: [DefaultAzureCredential class](https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.defaultazurecredential)
+- Token lifetime: [Access tokens](https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens)
+- Managed identity: [Overview](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) ·
+  [Which kind to pick](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations)
