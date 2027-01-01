@@ -42,6 +42,10 @@ One small task.
 2-3 questions. The answers are folded:
 <details><summary>Answers</summary>...</details>
 
+## Official exercise
+Sections 5 to 22. Microsoft's own exercise for this topic, one part per exercise: link, time, what to install,
+the steps and why, the cost, how to check it, the delete command, and how our app is the same or different.
+
 ## Official sources
 **Checked:** YYYY-MM-DD, against the Microsoft pages below.
 

@@ -18,7 +18,8 @@ Project: `shop_agent` (the only one, see CLAUDE.md). Numbers run across the whol
 
 **Stage 2 - spec.md**
 6. Research: search the `microsoft-learn` MCP server for the service, its Python SDK, its local Docker
-   version (emulator), and its cost. Read the Microsoft Learn module linked in the tracker.
+   version (emulator), and its cost. Read the Microsoft Learn module linked in the tracker, and its official exercise.
+   Write in the spec what we reuse from the exercise, and what we do differently and why.
 7. Copy `specs/_templates/spec.md` and fill it in. Put doc links under "What the docs say".
    Fill in "Cost". Flag anything unclear under "Concerns".
 8. Explain it simply. Discuss. Set Status to `Approved` only after the user says yes.

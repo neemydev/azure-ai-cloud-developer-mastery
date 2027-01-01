@@ -85,6 +85,50 @@ The `azure_cost_guard` hook makes sure only you run commands that create or dele
 
 ---
 
+## Official exercises
+
+Every official module has one hands-on exercise, written by Microsoft. We run each one in its section:
+**lesson → official exercise → our own build.** Read on 2027-01-01. Together they take about 12 hours by
+Microsoft's estimate. Plan extra time, because creating some resources takes 5 to 15 minutes.
+
+- You run them. Claude explains each step in the lesson.
+- Use your **personal** Azure account, and a new resource group for each exercise, e.g. `rg-pinepeak-ex05`.
+- Put the downloaded files in `exercises/05-postgresql/` (git ignores this folder: it is Microsoft's code, not ours).
+- Always finish with the delete command.
+
+| # | Official exercise | Time | Good to know | Status |
+|---|---|---|---|---|
+| 5 | [Build an agent tool backend on PostgreSQL](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-database-postgresql/01-build-agent-tool-backend.html) | 30 min | Install `psql` first | ⬜ |
+| 6 | [Implement vector search on PostgreSQL](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-database-postgresql/02-implement-vector-search.html) | 30 min | Needs `psql` | ⬜ |
+| 7 | [Optimize vector search on PostgreSQL](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-database-postgresql/03-optimize-vector-search.html) | 30 min | Needs `psql` | ⬜ |
+| 8 | [Build a RAG document store on Cosmos DB](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/cosmosdb/01-build-rag-document-store.html) | 30 min |  | ⬜ |
+| 8 | [Optimize query performance on Cosmos DB](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/cosmosdb/03-optimize-query-performance.html) | 30 min |  | ⬜ |
+| 9 | [Build semantic search on Cosmos DB](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/cosmosdb/02-build-semantic-search.html) | 30 min |  | ⬜ |
+| 10 | [Data operations in Azure Managed Redis](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-managed-redis/01-amr-data-operations.html) | 30 min | Needs the `redisenterprise` extension of `az` | ⬜ |
+| 10 | [Semantic search in Azure Managed Redis](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-managed-redis/03-amr-vector-storage.html) | 30 min | Needs the `redisenterprise` extension of `az` | ⬜ |
+| 11 | [Process messages with Service Bus](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/integrate-services/01-svcbus-process-messages.html) | 30 min |  | ⬜ |
+| 12 | [Publish and receive events with Event Grid](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/integrate-services/02-eventgrid-publish-receive-events.html) | 30 min |  | ⬜ |
+| 13 | [Create an MCP server with Functions](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/integrate-services/03-azure-functions-mcp-server.html) | 25 min | No Azure subscription needed. Needs `func` and GitHub Copilot | ⬜ |
+| 14 | [Durable document workflow (optional)](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/integrate-services/04-durable-functions-ai.html) | 35 min | No Azure subscription needed. Needs `func` and Azurite | ⬜ |
+| 14 | [Stream updates with Web PubSub (optional)](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/integrate-services/05-azure-web-pubsub.html) | 30 min |  | ⬜ |
+| 15 | [Build and manage an image with ACR Tasks](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/container-hosting/01-acr-tasks.html) | 30 min |  | ⬜ |
+| 16 | [Deploy a container to App Service](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/container-hosting/02-app-svc-container.html) | 30 min |  | ⬜ |
+| 17 | [Deploy a backend API to Container Apps](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-container-apps/01-aca-deploy-containers.html) | 30 min |  | ⬜ |
+| 17 | [Diagnose and fix a failing deployment](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-container-apps/02-aca-manage-containers.html) | 30 min |  | ⬜ |
+| 17 | [Autoscaling with KEDA](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-container-apps/03-aca-scale-containers.html) | 30 min |  | ⬜ |
+| 18 | [Deploy an AI API to AKS](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-kubernetes-service/01-aks-deploy-container.html) | 30 min | **Problem:** uses `gpt-5-mini`. The limit for free accounts is 0. Decide in section 18 | ⬜ |
+| 18 | [Configure apps on AKS](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-kubernetes-service/02-aks-configure-container.html) | 30 min | Needs `kubectl` | ⬜ |
+| 18 | [Troubleshoot apps on AKS](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/azure-kubernetes-service/03-aks-troubleshoot-container.html) | 30 min | Needs `kubectl` | ⬜ |
+| 19 | [Manage secrets with Key Vault](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/app-sec-config/01-aks-retrieve-secrets.html) | 20 min |  | ⬜ |
+| 20 | [Settings and secrets from App Configuration](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/app-sec-config/02-exercise-retrieve-settings.html) | 30 min |  | ⬜ |
+| 21 | [Instrument an app with OpenTelemetry](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/instrument-observe/01-instrument-app-opentelemetry.html) | 25 min |  | ⬜ |
+| 22 | [Query logs with KQL](https://microsoftlearning.github.io/mslearn-azure-ai/instructions/instrument-observe/02-query-logs-kql.html) | 20 min |  | ⬜ |
+
+Sections 1 to 4 and 23 to 26 have no exercise from this course.
+Limits of free accounts: [model quotas, Tier 0](https://learn.microsoft.com/azure/foundry/openai/quotas-limits#quota-tiers).
+
+---
+
 ## Part A — Foundations
 
 | # | Section | Microsoft Learn | Status |

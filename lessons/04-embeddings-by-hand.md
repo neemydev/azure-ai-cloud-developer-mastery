@@ -13,10 +13,10 @@ every FAQ piece, and keeps the closest ones.
 Our `search_knowledge_base` from section 2 looks for **words**. Customers don't use our words.
 Here are three real questions, run through the section 2 keyword search:
 
-| Customer asks | The FAQ line that answers it | Keyword search finds |
-|---|---|---|
-| "Can I send my boots back?" | "**Returns** are accepted within 60 days..." | nothing: no word `return` |
-| "How much does delivery cost?" | "**Shipping** is free on orders over $100." | nothing: no word `ship` |
+| Customer asks                    | The FAQ line that answers it                                    | Keyword search finds         |
+| -------------------------------- | --------------------------------------------------------------- | ---------------------------- |
+| "Can I send my boots back?"      | "**Returns** are accepted within 60 days..."              | nothing: no word `return`  |
+| "How much does delivery cost?"   | "**Shipping** is free on orders over $100."               | nothing: no word `ship`    |
 | "My zip broke. Will you fix it?" | "We repair broken zips for free during the **warranty**." | nothing: no word `warrant` |
 
 All three come back **empty**, so the agent has no facts and has to guess. Vector search finds the right line
@@ -39,13 +39,13 @@ documents, for three reasons:
 
 Pine & Peak's FAQ is already short, so each sentence is one chunk. That gives 6 chunks:
 
-| # | Chunk |
-|---|---|
-| 1 | Returns are accepted within 60 days of delivery. |
+| # | Chunk                                               |
+| - | --------------------------------------------------- |
+| 1 | Returns are accepted within 60 days of delivery.    |
 | 2 | Refunds go back to your card within 5 working days. |
-| 3 | Standard shipping takes 3 to 5 working days. |
-| 4 | Shipping is free on orders over $100. |
-| 5 | Jackets and boots have a 2-year warranty. |
+| 3 | Standard shipping takes 3 to 5 working days.        |
+| 4 | Shipping is free on orders over $100.               |
+| 5 | Jackets and boots have a 2-year warranty.           |
 | 6 | We repair broken zips for free during the warranty. |
 
 ### 2. Give each chunk a list of numbers
@@ -58,18 +58,18 @@ Each position in the list is called a **dimension**. "How many dimensions?" mean
 In this lesson we make the embeddings **by hand**, with only 4 dimensions. We give each position a meaning, so
 you can read it:
 
-| Position | 0 | 1 | 2 | 3 |
-|---|---|---|---|---|
+| Position         | 0         | 1        | 2       | 3     |
+| ---------------- | --------- | -------- | ------- | ----- |
 | Means "about..." | returning | delivery | repairs | money |
 
-| Chunk | Our hand-made embedding |
-|---|---|
-| Returns are accepted within 60 days of delivery. | `[0.9, 0.2, 0.0, 0.1]` (mostly returning, a little delivery) |
-| Refunds go back to your card within 5 working days. | `[0.6, 0.0, 0.0, 0.8]` (returning + money) |
-| Standard shipping takes 3 to 5 working days. | `[0.0, 1.0, 0.0, 0.1]` (delivery) |
-| Shipping is free on orders over $100. | `[0.0, 0.6, 0.0, 0.8]` (delivery + money) |
-| Jackets and boots have a 2-year warranty. | `[0.0, 0.0, 1.0, 0.1]` (repairs) |
-| We repair broken zips for free during the warranty. | `[0.1, 0.0, 0.9, 0.4]` (repairs + money) |
+| Chunk                                               | Our hand-made embedding                                        |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| Returns are accepted within 60 days of delivery.    | `[0.9, 0.2, 0.0, 0.1]` (mostly returning, a little delivery) |
+| Refunds go back to your card within 5 working days. | `[0.6, 0.0, 0.0, 0.8]` (returning + money)                   |
+| Standard shipping takes 3 to 5 working days.        | `[0.0, 1.0, 0.0, 0.1]` (delivery)                            |
+| Shipping is free on orders over $100.               | `[0.0, 0.6, 0.0, 0.8]` (delivery + money)                    |
+| Jackets and boots have a 2-year warranty.           | `[0.0, 0.0, 1.0, 0.1]` (repairs)                             |
+| We repair broken zips for free during the warranty. | `[0.1, 0.0, 0.9, 0.4]` (repairs + money)                     |
 
 **A real embedding model is different in two ways:**
 
@@ -103,11 +103,11 @@ It only looks at the **direction**, not the length of the arrow. In plain steps:
 
 A small example with 2 numbers, so you can check it on paper:
 
-| a | b | dot product | lengths | cosine similarity | Why |
-|---|---|---|---|---|---|
-| `[3, 4]` | `[4, 3]` | 3×4 + 4×3 = **24** | 5 and 5 | 24 / 25 = **0.96** | almost the same direction |
-| `[3, 4]` | `[−4, 3]` | 3×(−4) + 4×3 = **0** | 5 and 5 | 0 / 25 = **0.0** | at right angles |
-| `[3, 4]` | `[6, 8]` | 18 + 32 = **50** | 5 and 10 | 50 / 50 = **1.0** | same direction, just longer |
+| a          | b            | dot product                   | lengths  | cosine similarity        | Why                         |
+| ---------- | ------------ | ----------------------------- | -------- | ------------------------ | --------------------------- |
+| `[3, 4]` | `[4, 3]`   | 3×4 + 4×3 = **24**    | 5 and 5  | 24 / 25 = **0.96** | almost the same direction   |
+| `[3, 4]` | `[−4, 3]` | 3×(−4) + 4×3 = **0** | 5 and 5  | 0 / 25 = **0.0**   | at right angles             |
+| `[3, 4]` | `[6, 8]`   | 18 + 32 = **50**        | 5 and 10 | 50 / 50 = **1.0**  | same direction, just longer |
 
 The last row matters. `[6, 8]` is twice as long as `[3, 4]`, but it points the same way, so the score is 1.0.
 
@@ -120,14 +120,14 @@ The last row matters. `[6, 8]` is twice as long as `[3, 4]`, but it points the s
 
 For "Can I send my boots back?" (`[0.9, 0.3, 0.1, 0.0]`), here are all 6 scores:
 
-| Score | Chunk |
-|---|---|
-| **0.98** | Returns are accepted within 60 days of delivery. ← top 1 |
+| Score          | Chunk                                                        |
+| -------------- | ------------------------------------------------------------ |
+| **0.98** | Returns are accepted within 60 days of delivery. ← top 1    |
 | **0.57** | Refunds go back to your card within 5 working days. ← top 2 |
-| 0.31 | Standard shipping takes 3 to 5 working days. |
-| 0.19 | Shipping is free on orders over $100. |
-| 0.10 | Jackets and boots have a 2-year warranty. |
-| 0.19 | We repair broken zips for free during the warranty. |
+| 0.31           | Standard shipping takes 3 to 5 working days.                 |
+| 0.19           | Shipping is free on orders over $100.                        |
+| 0.10           | Jackets and boots have a 2-year warranty.                    |
+| 0.19           | We repair broken zips for free during the warranty.          |
 
 ### 6. Two moments: store once, search many times
 
@@ -155,12 +155,12 @@ This kind of search is called **ANN** (approximate nearest neighbour).
 
 You will meet these indexes by name:
 
-| Index | Where | How it searches | Section |
-|---|---|---|---|
-| HNSW, IVFFlat | PostgreSQL with pgvector | Shortcut (ANN) | 6, 7 |
-| DiskANN | Cosmos DB, and also Azure PostgreSQL | Shortcut (ANN) | 7, 9 |
-| flat | Cosmos DB | Checks **every** vector (exact) | 9 |
-| quantizedFlat | Cosmos DB | Checks **every** vector, but uses smaller, compressed copies | 9 |
+| Index         | Where                                | How it searches                                                    | Section |
+| ------------- | ------------------------------------ | ------------------------------------------------------------------ | ------- |
+| HNSW, IVFFlat | PostgreSQL with pgvector             | Shortcut (ANN)                                                     | 6, 7    |
+| DiskANN       | Cosmos DB, and also Azure PostgreSQL | Shortcut (ANN)                                                     | 7, 9    |
+| flat          | Cosmos DB                            | Checks **every** vector (exact)                              | 9       |
+| quantizedFlat | Cosmos DB                            | Checks **every** vector, but uses smaller, compressed copies | 9       |
 
 So `quantizedFlat` is **not** a shortcut. It is faster because the copies are smaller. The price is a little accuracy.
 
@@ -254,6 +254,7 @@ lesson is the base for the exam bullets "store and retrieve embeddings and execu
 (Cosmos DB) and "run vector similarity search ... RAG ... by using metadata filter" (PostgreSQL). Facts it likes:
 
 - **The dimensions must match the model.**
+
   - `text-embedding-3-small` gives up to **1,536** numbers.
   - `text-embedding-3-large` gives up to **3,072**.
   - The older `text-embedding-ada-002` always gives 1,536.
@@ -262,6 +263,7 @@ lesson is the base for the exam bullets "store and retrieve embeddings and execu
   The vector column (pgvector) or the vector policy (Cosmos DB) must use the **same** number.
 - **Use the same model** for chunks and questions. Change the model, and you must re-embed everything.
 - **Similarity vs distance.**
+
   - pgvector `<=>` is cosine **distance**: lower is closer, so use `ORDER BY ... <=> ...` with no `DESC`.
   - In Cosmos DB, **Cosine** is the default. Its score is higher for closer vectors. **Euclidean** is lower for
     closer vectors.
@@ -337,11 +339,11 @@ The official AI-200 course has no "by hand" lesson. The same ideas are in its mo
 [Implement vector search with Azure Database for PostgreSQL](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/).
 Here is what to read now, and what to keep for later:
 
-| Official unit | Where we cover it |
-|---|---|
-| [Store and query embeddings with pgvector](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/2-store-query-embeddings-pgvector) | **Read now** for the ideas: embeddings, dimensions, distance. The SQL comes in section 6. |
-| [Perform fast vector similarity search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/3-perform-fast-vector-similarity-search) | **Read now** only "exact versus approximate search". The indexes come in section 7. |
-| The other units (index updates, semantic retrieval, RAG, the exercise) | Later, in sections 6 and 7 |
+| Official unit                                                                                                                                                                        | Where we cover it                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| [Store and query embeddings with pgvector](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/2-store-query-embeddings-pgvector)    | **Read now** for the ideas: embeddings, dimensions, distance. The SQL comes in section 6. |
+| [Perform fast vector similarity search](https://learn.microsoft.com/en-us/training/modules/implement-vector-search-azure-database-postgresql/3-perform-fast-vector-similarity-search) | **Read now** only "exact versus approximate search". The indexes come in section 7.       |
+| The other units (index updates, semantic retrieval, RAG, the exercise)                                                                                                               | Later, in sections 6 and 7                                                                      |
 
 ### Docs used for the facts
 

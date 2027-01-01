@@ -24,6 +24,8 @@ members = ["projects/shop_agent"]
 shop-agent = { workspace = true }
 
 [tool.pytest.ini_options]
+# Look for tests only here. The downloaded files in exercises/ have their own test files.
+testpaths = ["tests", "projects"]
 # Let pytest run `async def` tests without an extra decorator on each one.
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"

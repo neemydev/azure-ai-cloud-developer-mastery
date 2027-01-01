@@ -8,8 +8,8 @@ Work item: $ARGUMENTS  (folder: `specs/$ARGUMENTS/`)
 1. Check that `intent.md` and `spec.md` in that folder both say `Approved` (a small section may have only `plan.md`).
    If not, stop and tell the user.
 2. Enter plan mode (read-only). Read the spec, the existing code in `projects/<project>/`, and the docs
-   (`microsoft-learn` MCP server, and the Microsoft Learn module for this section).
-3. Propose the plan using the sections of `specs/_templates/plan.md`: files that change, order of work, risks,
+   (`microsoft-learn` MCP server, and the Microsoft Learn module for this section with its official exercise).
+3. Propose the plan using the sections of `specs/_templates/plan.md`: the official exercise, files that change, order of work, risks,
    proof, and Azure steps. Every plan must include tests and the exact test command.
    Prefer tests with fakes or local Docker services. Keep the code small and plain (see CLAUDE.md "Simple code").
 4. Explain the plan simply, so the user can question it. Wait for approval.

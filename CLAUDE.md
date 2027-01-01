@@ -37,6 +37,7 @@ The full curriculum, exam facts and progress: `progress/course-tracker.md`.
 Every piece of work goes through these steps. Each step writes a file. The user approves each one.
 
 1. **Lesson** → `lessons/NN-<topic>.md` (the idea explained, before any code) — `/lesson`
+   The lesson includes Microsoft's **official exercise** for the section. The user runs it before we build our own.
 2. **Intent** → `specs/<project>/NNN-<feature>/intent.md` (what and why, in the user's words) — `/new-spec`
 3. **Spec** → `spec.md` in the same folder (how it must behave)
 4. **Plan** → `plan.md`, made in **plan mode** (read-only) — `/plan`
@@ -63,6 +64,12 @@ A small section may use a spec folder with only `plan.md`.
   a fact? Leave it out or mark it "Not confirmed by Microsoft".
 - **Every lesson ends with `## Official sources`**: the official module unit by unit, to read side by side, and the
   page behind each fact. `tests/test_lessons.py` checks that it is there. Steps: `.claude/commands/lesson.md`.
+- **Official exercises are part of the course.** Every AI-200 module has one exercise with real steps. All 25 are listed
+  in `progress/course-tracker.md` under "Official exercises". In each section: the lesson explains the exercise
+  (`## Official exercise`), the user runs it, then the spec and plan say what our app reuses from it and what we do
+  differently. Read the exercise page again before writing about it. The user runs it, never Claude: its `azdeploy.py`
+  script creates paid Azure resources, and the `azure_cost_guard` hook does **not** see that script.
+  Microsoft's files go in `exercises/NN-<name>/` (git-ignored). Never copy them into `projects/`.
 - **By hand first.** Build each idea in plain Python before using the Azure service that does it
   (for example: cosine similarity on a list before pgvector, a Python list before a Service Bus queue).
   Then name what the service saved us.

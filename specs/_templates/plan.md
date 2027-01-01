@@ -8,6 +8,11 @@
 > Stage 3 — BUILD PLAN. Made in plan mode. The spec_gate hook blocks code in
 > projects/<project>/ unless a plan for that project is Approved or Built.
 
+## Official exercise (the user runs it first)
+- Exercise: <link from the tracker> · Done: [ ] · Resource group deleted: [ ]
+- We reuse:
+- We do differently, and why:
+
 ## Files that change
 | File | New or changed | What it does |
 |---|---|---|

@@ -28,6 +28,7 @@ Small sections and small fixes may use a folder with only `plan.md`.
 | Step | File | Who writes | Gate (who says yes) |
 |---|---|---|---|
 | 0. Learn | lessons/NN-topic.md | Claude teaches, saves the note | You understand it |
+| 0b. Practise | Microsoft's official exercise (explained in the lesson) | You run it, then delete it | It worked, and the group is gone |
 | 1. Plan | intent.md | Claude asks questions, drafts | You approve |
 | 2. Design | spec.md | Claude, using the docs | You approve |
 | 3. Build plan | plan.md | Claude, in plan mode (read-only) | You approve |

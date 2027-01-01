@@ -19,6 +19,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+# Microsoft's exercise files: downloaded for practice, not our code
+exercises/
+
 # Claude Code personal settings
 .claude/settings.local.json
 
