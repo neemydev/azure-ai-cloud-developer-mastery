@@ -1,6 +1,6 @@
 # Plan: vector-by-hand (shop_agent/002)
 
-**Status:** Draft  <!-- Draft → Approved → Built → Tested -->
+**Status:** Built  <!-- Draft → Approved → Built → Tested -->
 **Date:** 2026-12-19
 **Project:** shop_agent
 **Built from:** lesson [04-embeddings-by-hand.md](../../../lessons/04-embeddings-by-hand.md). This is a small
@@ -28,13 +28,13 @@ and a few questions. This is the same idea as the fake model, which plays back a
 
 ## Files that change
 
-| File | New or changed | What it does |
-|---|---|---|
-| `projects/shop_agent/src/shop_agent/vectors.py` | new | `dot`, `length`, `cosine_similarity`, `vector_search(query_vector, items, top_k=2)`: the lesson 4 code |
-| `projects/shop_agent/src/shop_agent/fake_embeddings.py` | new | `FAKE_VECTORS` (6 chunks + 4 questions → 4-number vectors) and `fake_embed(text)` |
-| `projects/shop_agent/src/shop_agent/tools.py` | changed | `FAQ` becomes the 6 lesson 4 chunks. `KB` holds each chunk with its vector. `search_knowledge_base` returns the text of the top 2 chunks. The other 4 tools stay the same |
-| `projects/shop_agent/tests/test_vectors.py` | new | Cosine similarity and vector search on their own |
-| `projects/shop_agent/tests/test_tools.py` | changed | The old keyword test is replaced by meaning tests (the 3 questions keyword search failed) |
+| File                                                      | New or changed | What it does                                                                                                                                                                    |
+| --------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `projects/shop_agent/src/shop_agent/vectors.py`         | new            | `dot`, `length`, `cosine_similarity`, `vector_search(query_vector, items, top_k=2)`: the lesson 4 code                                                                  |
+| `projects/shop_agent/src/shop_agent/fake_embeddings.py` | new            | `FAKE_VECTORS` (6 chunks + 4 questions → 4-number vectors) and `fake_embed(text)`                                                                                          |
+| `projects/shop_agent/src/shop_agent/tools.py`           | changed        | `FAQ` becomes the 6 lesson 4 chunks. `KB` holds each chunk with its vector. `search_knowledge_base` returns the text of the top 2 chunks. The other 4 tools stay the same |
+| `projects/shop_agent/tests/test_vectors.py`             | new            | Cosine similarity and vector search on their own                                                                                                                                |
+| `projects/shop_agent/tests/test_tools.py`               | changed        | The old keyword test is replaced by meaning tests (the 3 questions keyword search failed)                                                                                       |
 
 `agent.py`, `fake_model.py`, `demo.py` and `test_agent.py` **don't change**. The demo's tool result changes from one
 FAQ line to two (top 2), and that is expected.
@@ -72,14 +72,14 @@ Each file is explained like a lesson as it is written.
 
 - Command: `uv run pytest projects/shop_agent -v`. Then `uv run pytest` for the whole repo.
 - Tests (fakes only, so they are free and give the same result every time):
-  - [ ] `cosine_similarity([3, 4], [4, 3])` ≈ 0.96, `[3, 4]` vs `[-4, 3]` ≈ 0.0, `[3, 4]` vs `[6, 8]` ≈ 1.0
-  - [ ] `vector_search` returns pairs sorted from the highest score down, and only `top_k` of them
-  - [ ] "Can I send my boots back?" → first result is "Returns are accepted within 60 days of delivery."
-  - [ ] "How much does delivery cost?" → first result is "Shipping is free on orders over $100."
-  - [ ] "My zip broke. Will you fix it?" → first result is "We repair broken zips for free during the warranty."
-  - [ ] `search_knowledge_base` returns exactly 2 lines (top 2)
-  - [ ] `fake_embed` of an unknown text raises `KeyError`
-  - [ ] the 5 agent tests and the other 4 tool tests still pass, unchanged
+  - [x] `cosine_similarity([3, 4], [4, 3])` ≈ 0.96, `[3, 4]` vs `[-4, 3]` ≈ 0.0, `[3, 4]` vs `[6, 8]` ≈ 1.0
+  - [x] `vector_search` returns pairs sorted from the highest score down, and only `top_k` of them
+  - [x] "Can I send my boots back?" → first result is "Returns are accepted within 60 days of delivery."
+  - [x] "How much does delivery cost?" → first result is "Shipping is free on orders over $100."
+  - [x] "My zip broke. Will you fix it?" → first result is "We repair broken zips for free during the warranty."
+  - [x] `search_knowledge_base` returns exactly 2 lines (top 2)
+  - [x] `fake_embed` of an unknown text raises `KeyError`
+  - [x] the 5 agent tests and the other 4 tool tests still pass, unchanged
 - Manual check: `uv run python -m shop_agent.demo`. The `search_knowledge_base` step shows 2 FAQ lines, and the
   returns line comes first.
 
@@ -89,5 +89,24 @@ None. Local only ($0). Real embeddings and pgvector come in sections 5 and 6.
 
 ## After building (filled in at the end)
 
-- Test output:
-- What we changed from the plan, and why:
+**Test output** (2026-12-30)
+
+- Before the code (the tests must fail first): `test_vectors.py` stopped with
+  `ModuleNotFoundError: No module named 'shop_agent.fake_embeddings'`, and the 3 meaning tests failed because the
+  keyword search returned `[]`. The other 9 tests passed.
+- After the code:
+
+```text
+uv run pytest projects/shop_agent -v   →  17 passed
+uv run pytest                          →  70 passed
+```
+
+- The demo (`uv run python -m shop_agent.demo`), the changed step:
+
+```text
+model asks for: search_knowledge_base({'query': 'return policy'})
+tool returned:  ['Returns are accepted within 60 days of delivery.', 'Refunds go back to your card within 5 working days.']
+```
+
+**What we changed from the plan, and why:** the code does the same as planned. After the build we added short
+comments to each step in the five files, because the user is also learning Python. Only comments changed, no logic.

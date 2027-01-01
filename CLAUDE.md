@@ -52,6 +52,11 @@ A small section may use a spec folder with only `plan.md`.
 - **Simple code.** Write the smallest plain code that shows the idea. A beginner should see the idea
   in one read of one short file. No extras (error mapping, CLI flags, retries, pretty output) unless the
   user asks or something actually breaks. Mention possible hardening in plain words instead.
+- **Comment every step of the code.** The user is learning Python at the same time. Put a short, plain comment on
+  each line or step of logic: what it does and how, with a tiny example using real values. Example for
+  `sum(x * y for x, y in zip(a, b))`: "zip pairs up the numbers: (3, 4), (4, 3). x * y gives 12, 12. sum adds them: 24".
+  Explain each Python trick (`zip`, a list built in one line, `[:2]`, f-strings) where it is used. This applies to app code,
+  tests and code in lessons. Skip only what is plain to see, like a simple import or a closing bracket.
 - **Docs, not memory. This is strict.** The user depends fully on what Claude writes. Before writing a lesson, Azure
   code or a command, read the official pages in the same session: the AI-200 module for that section and the docs
   page of each service (`microsoft-learn` MCP server). Can't reach them? Stop and say so. No official page confirms
